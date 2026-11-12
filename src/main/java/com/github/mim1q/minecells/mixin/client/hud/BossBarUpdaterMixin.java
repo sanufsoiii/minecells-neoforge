@@ -19,7 +19,7 @@ public class BossBarUpdaterMixin {
     method = "add",
     at = @At(
       value = "NEW",
-      target = "Lnet/minecraft/client/gui/hud/ClientBossBar;"
+      target = "Lnet/minecraft/client/gui/components/LerpingBossEvent;"
     )
   )
   private LerpingBossEvent minecells$onAddBossBar(

@@ -12,6 +12,9 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
+import net.neoforged.neoforge.common.EffectCures;
+import dev.mim1q.gimm1q.effect.ExtendedStatusEffect;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.registries.NewRegistryEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
@@ -65,6 +68,18 @@ public class Gimm1q {
                 )
             );
         }
+
+        // ExtendedStatusEffect#canBeCuredWithMilk: on Fabric the milk bucket calls clearStatusEffects(), which
+        // LivingEntityMixin wraps. NeoForge's milk bucket uses removeEffectsCuredBy(EffectCures.MILK) instead,
+        // which fires MobEffectEvent.Remove for every effect it is about to remove.
+        NeoForge.EVENT_BUS.addListener(MobEffectEvent.Remove.class, event -> {
+            if (event.getCure() == EffectCures.MILK
+                && event.getEffect().value() instanceof ExtendedStatusEffect extendedEffect
+                && !extendedEffect.canBeCuredWithMilk()
+            ) {
+                event.setCanceled(true);
+            }
+        });
 
         // Custom commands
         Gimm1qCommands.init();

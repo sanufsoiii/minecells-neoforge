@@ -51,6 +51,12 @@ neoForge {
             client()
             systemProperty 'minecells.port.exitOnTitle', 'true'
         }
+        // Same as clientSmoke, plus a Mixin audit (force-loads every mixin target class before exiting).
+        clientSmokeAudit {
+            client()
+            systemProperty 'minecells.port.exitOnTitle', 'true'
+            systemProperty 'minecells.port.mixinAudit', 'true'
+        }
         configureEach {
             systemProperty 'forge.logging.markers', 'REGISTRIES'
             logLevel = org.slf4j.event.Level.INFO
