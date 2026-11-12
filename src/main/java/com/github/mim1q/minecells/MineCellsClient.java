@@ -119,6 +119,7 @@ public class MineCellsClient {
     });
 
     PortSmokeCheck.init();
+    com.github.mim1q.minecells.port.assets.OriginalAssetsClient.init(modBus);
   }
 
   /**
