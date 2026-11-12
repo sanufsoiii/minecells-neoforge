@@ -1,8 +1,13 @@
 package com.github.mim1q.minecells.particle;
 
+import net.minecraft.client.particle.Particle;
+import net.minecraft.client.particle.ParticleProvider;
+import net.minecraft.client.particle.ParticleRenderType;
+import net.minecraft.client.particle.SpriteSet;
+import net.minecraft.client.particle.TextureSheetParticle;
+import net.minecraft.util.profiling.jfr.Environment;
+
 import com.github.mim1q.minecells.util.ParticleUtils;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.util.Mth;
@@ -46,7 +51,7 @@ public class ExplosionParticle extends TextureSheetParticle {
     return ParticleUtils.getTranslucentParticleType();
   }
 
-  @Environment(EnvType.CLIENT)
+
   public static class Factory implements ParticleProvider<SimpleParticleType> {
     private final SpriteSet spriteProvider;
 

@@ -1,5 +1,7 @@
 package com.github.mim1q.minecells;
 
+import net.minecraft.util.profiling.jfr.Environment;
+
 import com.github.mim1q.minecells.config.MineCellsClientConfig;
 import com.github.mim1q.minecells.item.weapon.bow.CustomArrowShooter;
 import com.github.mim1q.minecells.item.weapon.bow.CustomArrowType;
@@ -24,8 +26,6 @@ import dev.mim1q.gimm1q.screenshake.ScreenShakeModifiers;
 import dev.mim1q.gimm1q.valuecalculators.parameters.ValueCalculatorContext;
 import dev.mim1q.gimm1q.valuecalculators.parameters.ValueCalculatorParameter;
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
@@ -48,7 +48,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.stream.Stream;
 
-@Environment(EnvType.CLIENT)
+
 public class MineCellsClient implements ClientModInitializer {
   private static final ResourceLocation CRIT_CROSSHAIR = MineCells.createId("textures/gui/crosshair/crit_indicator.png");
 

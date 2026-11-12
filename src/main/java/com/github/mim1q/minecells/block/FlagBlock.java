@@ -1,5 +1,7 @@
 package com.github.mim1q.minecells.block;
 
+import net.minecraft.util.StringRepresentable;
+
 import com.github.mim1q.minecells.MineCells;
 import com.github.mim1q.minecells.block.blockentity.FlagBlockEntity;
 import com.github.mim1q.minecells.util.ModelUtils;

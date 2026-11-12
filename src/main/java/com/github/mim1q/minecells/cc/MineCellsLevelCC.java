@@ -1,5 +1,7 @@
 package com.github.mim1q.minecells.cc;
 
+import net.minecraft.network.chat.Component;
+
 import com.github.mim1q.minecells.MineCells;
 import com.github.mim1q.minecells.dimension.MineCellsDimension;
 import com.github.mim1q.minecells.util.MathUtils;

@@ -1,5 +1,8 @@
 package com.github.mim1q.minecells.client.render.model;
 
+import net.minecraft.client.model.ArmedModel;
+import net.minecraft.client.model.EntityModel;
+
 import com.github.mim1q.minecells.entity.ShieldbearerEntity;
 import com.github.mim1q.minecells.util.animation.AnimationUtils;
 import com.mojang.blaze3d.vertex.PoseStack;

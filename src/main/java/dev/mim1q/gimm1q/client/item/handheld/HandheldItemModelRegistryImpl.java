@@ -1,7 +1,7 @@
 package dev.mim1q.gimm1q.client.item.handheld;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
+import net.minecraft.util.profiling.jfr.Environment;
+
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Tuple;
@@ -12,7 +12,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 @ApiStatus.Internal
-@Environment(EnvType.CLIENT)
+
 public final class HandheldItemModelRegistryImpl implements HandheldItemModelRegistry {
     public static final HandheldItemModelRegistry INSTANCE = new HandheldItemModelRegistryImpl();
     public static final Map<Item, Tuple<ResourceLocation, ResourceLocation>> MODELS = new HashMap<>();

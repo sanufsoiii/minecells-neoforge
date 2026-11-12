@@ -1,5 +1,7 @@
 package com.github.mim1q.minecells.client.render.blockentity.statue;
 
+import net.minecraft.client.model.Model;
+
 import com.github.mim1q.minecells.block.DecorativeStatueBlock;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;

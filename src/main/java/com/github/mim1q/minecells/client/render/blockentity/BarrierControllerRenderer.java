@@ -1,5 +1,7 @@
 package com.github.mim1q.minecells.client.render.blockentity;
 
+import net.minecraft.client.model.Model;
+
 import com.github.mim1q.minecells.block.BarrierControllerBlock;
 import com.github.mim1q.minecells.block.blockentity.BarrierControllerBlockEntity;
 import com.github.mim1q.minecells.registry.MineCellsRenderers;

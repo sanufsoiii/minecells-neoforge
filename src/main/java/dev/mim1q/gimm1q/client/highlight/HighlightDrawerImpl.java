@@ -1,8 +1,8 @@
 package dev.mim1q.gimm1q.client.highlight;
 
+import net.minecraft.util.profiling.jfr.Environment;
+
 import dev.mim1q.gimm1q.Gimm1q;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -18,7 +18,7 @@ import com.mojang.blaze3d.vertex.PoseStack.Pose;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
 @ApiStatus.Internal
-@Environment(EnvType.CLIENT)
+
 public class HighlightDrawerImpl implements HighlightDrawer {
     public static final HighlightDrawerImpl INSTANCE = new HighlightDrawerImpl();
     private static final ResourceLocation TEXTURE = Gimm1q.id("textures/block/white.png");
