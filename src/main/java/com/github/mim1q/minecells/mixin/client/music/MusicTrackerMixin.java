@@ -1,0 +1,63 @@
+package com.github.mim1q.minecells.mixin.client.music;
+
+import net.minecraft.client.sounds.MusicManager;
+import org.spongepowered.asm.mixin.Mixin;
+
+@Mixin(MusicManager.class)
+public abstract class MusicTrackerMixin {
+  // Temporarily disabled
+
+//  @Shadow @Final private MinecraftClient client;
+//
+//  @Shadow public abstract void stop();
+//
+//  @Shadow private @Nullable SoundInstance currentMusic;
+//
+//  @Unique
+//  private MineCellsDimension lastDimension = null;
+//
+//  @Inject(
+//    method = "tick",
+//    at = @At("HEAD"),
+//    cancellable = true
+//  )
+//  private void minecells$injectOnTick(CallbackInfo ci) {
+//    var world = this.client.world;
+//    if (world == null || !MineCellsClient.CLIENT_CONFIG.experimentalMusicLooping()) {
+//      this.lastDimension = null;
+//      return;
+//    }
+//
+//    var dimension = MineCellsDimension.of(world);
+//    var dimensionChanged = lastDimension != dimension;
+//    var playing = currentMusic != null && this.client.getSoundManager().isPlaying(currentMusic);
+//    if (dimension != null && !dimension.canMusicStart(this.client.player)) return;
+//    lastDimension = dimension;
+//    if (dimension == null) return;
+//
+//    var loopMusic = dimension.getMusic();
+//    if (loopMusic == null) return;
+//
+//    if (dimensionChanged || !playing) {
+//      this.stop();
+//      this.minecells$playMusic(loopMusic);
+//    }
+//
+//    ci.cancel();
+//  }
+//
+//  @Unique
+//  private void minecells$playMusic(MusicSound loop) {
+//    this.currentMusic = new PositionedSoundInstance(
+//      loop.getSound().value().getId(),
+//      SoundCategory.MUSIC, 1.0F, 1.0F,
+//      SoundInstance.createRandom(),
+//      true, 0,
+//      SoundInstance.AttenuationType.LINEAR,
+//      0.0, 0.0, 0.0, false
+//    );
+//    if (currentMusic.getSound() != SoundManager.MISSING_SOUND) {
+//      this.client.getSoundManager().play(currentMusic);
+//    }
+//  }
+}

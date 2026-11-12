@@ -1,0 +1,103 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.91'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = 'minecells-neoforge'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = project.neo_version
+
+    parchment {
+        mappingsVersion = project.parchment_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+
+    // src/main/resources/META-INF/accesstransformer.cfg is picked up automatically
+
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+        // Smoke test: the client must reach the title screen and exit by itself.
+        // The mod reads -Dminecells.port.exitOnTitle=true.
+        clientSmoke {
+            client()
+            systemProperty 'minecells.port.exitOnTitle', 'true'
+        }
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.INFO
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+repositories {
+    maven { name = 'WispForest (owo-lib)'; url = 'https://maven.wispforest.io/releases' }
+    maven { name = 'BlameJared (Patchouli)'; url = 'https://maven.blamejared.com/' }
+    maven { name = 'JitPack (Crunch)'; url = 'https://jitpack.io' }
+    maven { name = 'Sinytra (forgified-fabric-api, needed by owo-lib-neoforge)'; url = 'https://maven.su5ed.dev/releases' }
+    maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' }
+    mavenCentral()
+}
+
+dependencies {
+    // owo-lib: official NeoForge build, same 0.12.15 API as the Fabric original.
+    // Annotation processor generates the MineCellsConfig wrapper from @Config models.
+    implementation "io.wispforest:owo-lib-neoforge:${owo_version}"
+    annotationProcessor "io.wispforest:owo-lib-neoforge:${owo_version}"
+
+    // Crunch: math-expression library used by gimm1q value calculators (bundled, like upstream).
+    implementation "com.github.Redempt:Crunch:${crunch_version}"
+    jarJar("com.github.Redempt:Crunch") { version { strictly "[${crunch_version},)"; prefer crunch_version } }
+    additionalRuntimeClasspath "com.github.Redempt:Crunch:${crunch_version}"
+
+    // Patchouli: optional at runtime upstream (guidebook). Compile-only for now.
+    compileOnly "vazkii.patchouli:Patchouli:${patchouli_version}"
+}
+
+var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            neo_version_range      : neo_version_range,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors,
+            mod_description        : mod_description,
+            owo_version            : owo_version,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from "src/main/templates"
+    into "build/generated/sources/modMetadata"
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+    options.compilerArgs += ['-Xmaxerrs', '100000', '-Xmaxwarns', '0']
+}
