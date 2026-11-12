@@ -13,6 +13,9 @@ import com.github.mim1q.minecells.entity.nonliving.obelisk.ConjunctiviusObeliskE
 import com.github.mim1q.minecells.entity.nonliving.obelisk.EliteObeliskEntity;
 import com.github.mim1q.minecells.entity.nonliving.projectile.*;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
+import net.minecraft.world.entity.SpawnPlacementTypes;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Entity;
@@ -107,6 +110,23 @@ public final class MineCellsEntities {
     event.put(SWEEPER, SweeperEntity.createSweeperAttributes().build());
     event.put(CONJUNCTIVIUS, ConjunctiviusEntity.createConjunctiviusAttributes().build());
     event.put(CONCIERGE, ConciergeEntity.createConciergeAttributes().build());
+  }
+
+  /**
+   * Upstream registers no spawn restrictions, so vanilla falls back to NO_RESTRICTIONS /
+   * MOTION_BLOCKING_NO_LEAVES / always-true predicate. NeoForge logs an error for natural spawns without an
+   * explicit entry, so the same defaults are registered explicitly (no behaviour change).
+   */
+  public static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event) {
+    for (var type : List.of(RUNNER, GRENADIER, MUTATED_BAT, LEAPING_ZOMBIE)) {
+      event.register(
+        type,
+        SpawnPlacementTypes.NO_RESTRICTIONS,
+        Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+        (entityType, level, spawnType, pos, random) -> true,
+        RegisterSpawnPlacementsEvent.Operation.REPLACE
+      );
+    }
   }
 
   private static SpawnEggItem registerSpawnEgg(EntityType<? extends Mob> type, int primaryColor, int secondaryColor) {

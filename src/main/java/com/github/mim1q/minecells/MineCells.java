@@ -57,6 +57,7 @@ public class MineCells {
       }
     });
     modBus.addListener(EntityAttributeCreationEvent.class, MineCellsEntities::registerAttributes);
+    modBus.addListener(net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent.class, MineCellsEntities::registerSpawnPlacements);
     MineCellsLevelCC.init(modBus);
 
     NeoForge.EVENT_BUS.addListener(AddReloadListenerEvent.class, event -> event.addListener(SPAWNER_RUNE_DATA));
