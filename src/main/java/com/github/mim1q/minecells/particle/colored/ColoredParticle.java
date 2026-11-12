@@ -1,6 +1,6 @@
 package com.github.mim1q.minecells.particle.colored;
 
-import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
+import net.minecraft.client.particle.ParticleEngine;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
@@ -27,7 +27,7 @@ public abstract class ColoredParticle extends TextureSheetParticle {
     ColoredParticle create(ClientLevel world, double x, double y, double z, double velocityX, double velocityY, double velocityZ, int color);
   }
 
-  public static ParticleFactoryRegistry.PendingParticleFactory<ColoredParticleEffect> createFactory(ColoredParticleConstructor constructor) {
+  public static ParticleEngine.SpriteParticleRegistration<ColoredParticleEffect> createFactory(ColoredParticleConstructor constructor) {
     return (spriteProvider) -> new Factory(spriteProvider, constructor);
   }
 

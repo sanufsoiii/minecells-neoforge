@@ -2,7 +2,7 @@ package com.github.mim1q.minecells.entity.boss;
 
 import com.github.mim1q.minecells.entity.MineCellsEntity;
 import com.github.mim1q.minecells.registry.MineCellsItems;
-import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
+import com.github.mim1q.minecells.util.PlayerLookupUtil;
 import net.minecraft.core.Holder;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.server.level.ServerBossEvent;
@@ -40,7 +40,7 @@ public abstract class MineCellsBossEntity extends MineCellsEntity {
       level().playLocalSound(getX(), getY(), getZ(), sound, SoundSource.HOSTILE, volume, pitch, false);
       return;
     }
-    PlayerLookup.tracking(this).forEach(player -> {
+    PlayerLookupUtil.tracking(this).forEach(player -> {
       var diff = this.position().subtract(player.position()).normalize();
       var packet = new ClientboundSoundPacket(
         Holder.direct(sound),

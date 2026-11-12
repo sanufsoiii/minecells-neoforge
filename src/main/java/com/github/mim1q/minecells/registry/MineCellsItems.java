@@ -13,7 +13,8 @@ import com.github.mim1q.minecells.item.weapon.melee.CustomMeleeWeapon;
 import com.github.mim1q.minecells.item.weapon.shield.CustomShieldItem;
 import com.github.mim1q.minecells.item.weapon.shield.CustomShieldType;
 import com.github.mim1q.minecells.util.LegacyUtil;
-import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.BlockTags;
@@ -350,20 +351,22 @@ public class MineCellsItems {
   }
 
   public static void init() {
-    AttackBlockCallback.EVENT.register(
-      (player, world, hand, pos, direction) -> {
-        ItemStack stack = player.getItemInHand(player.getUsedItemHand());
-        if (stack.is(CROWBAR) && world.getBlockState(pos).is(BlockTags.WOODEN_DOORS)) {
-          if (world.getBlockState(pos.below()).is(BlockTags.WOODEN_DOORS)) {
-            world.destroyBlock(pos.below(), false, player);
-          }
-          world.destroyBlock(pos, false, player);
-          LegacyUtil.getOrCreateNbt(stack).putLong("lastDoorBreakTime", world.getGameTime());
-          return InteractionResult.SUCCESS;
+    // Fabric: AttackBlockCallback (fires on both logical sides when a player starts hitting a block)
+    NeoForge.EVENT_BUS.addListener(PlayerInteractEvent.LeftClickBlock.class, event -> {
+      if (event.getAction() != PlayerInteractEvent.LeftClickBlock.Action.START) return;
+      var player = event.getEntity();
+      var world = event.getLevel();
+      var pos = event.getPos();
+      ItemStack stack = player.getItemInHand(player.getUsedItemHand());
+      if (stack.is(CROWBAR) && world.getBlockState(pos).is(BlockTags.WOODEN_DOORS)) {
+        if (world.getBlockState(pos.below()).is(BlockTags.WOODEN_DOORS)) {
+          world.destroyBlock(pos.below(), false, player);
         }
-        return InteractionResult.PASS;
+        world.destroyBlock(pos, false, player);
+        LegacyUtil.getOrCreateNbt(stack).putLong("lastDoorBreakTime", world.getGameTime());
+        event.setCanceled(true); // InteractionResult.SUCCESS
       }
-    );
+    });
   }
 
   public static <E extends Item> E register(E item, String name) {

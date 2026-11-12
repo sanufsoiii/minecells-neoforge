@@ -24,12 +24,23 @@ import dev.mim1q.gimm1q.client.tooltip.TooltipResolverRegistry;
 import dev.mim1q.gimm1q.screenshake.ScreenShakeModifiers;
 import dev.mim1q.gimm1q.valuecalculators.parameters.ValueCalculatorContext;
 import dev.mim1q.gimm1q.valuecalculators.parameters.ValueCalculatorParameter;
-import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
-import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
-import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
-import net.fabricmc.fabric.api.resource.ResourcePackActivationType;
-import net.fabricmc.loader.api.FabricLoader;
+import dev.mim1q.gimm1q.client.Gimm1qClient;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.repository.Pack;
+import net.minecraft.server.packs.repository.PackSource;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import net.neoforged.neoforge.client.event.ScreenEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.AddPackFindersEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -48,42 +59,93 @@ import java.util.Locale;
 import java.util.stream.Stream;
 
 
-public class MineCellsClient implements ClientModInitializer {
+/**
+ * Client entrypoint, called from the {@link MineCells} constructor on the physical client.
+ * The Fabric {@code onInitializeClient} body is split over the matching NeoForge events.
+ */
+public class MineCellsClient {
   private static final ResourceLocation CRIT_CROSSHAIR = MineCells.createId("textures/gui/crosshair/crit_indicator.png");
 
   public static final MineCellsClientConfig CLIENT_CONFIG = MineCellsClientConfig.createAndLoad();
 
-  @Override
-  public void onInitializeClient() {
+  private static final MineCellsClient INSTANCE = new MineCellsClient();
+
+  public static void init(IEventBus modBus, ModContainer container) {
     CLIENT_CONFIG.save();
-    MineCellsRenderers.init();
-    MineCellsRenderers.initBlocks();
-    MineCellsItemGroups.init();
-    ClientPacketHandler.init();
-    MineCellsParticles.initClient();
 
-    if (CLIENT_CONFIG.keepOriginalGuiModels()) setupAllHandheldModels();
-    setupShieldHandheldModels();
-    if (CLIENT_CONFIG.showCritIndicator()) setupCritIndicator();
-    loadArrowModels();
-    loadMiscCustomModels();
-    setupTentacleWeaponHighlighting();
-    setupLightningBoltHighlighting();
-    setupTooltips();
-
-    ClientLifecycleEvents.CLIENT_STARTED.register(client -> {
-      setupScreenShakeModifiers(CLIENT_CONFIG.screenShake().global);
+    // Things that need registered items/blocks and must still happen inside the registration phase:
+    // owo item group (registers itself into CREATIVE_MODE_TAB) and owo client packet handlers.
+    modBus.addListener(RegisterEvent.class, event -> {
+      if (event.getRegistryKey().equals(Registries.CREATIVE_MODE_TAB)) {
+        MineCellsItemGroups.init();
+        ClientPacketHandler.init();
+      }
     });
 
-    FabricLoader.getInstance()
-      .getModContainer(MineCells.MOD_ID)
-      .ifPresent(modContainer -> ResourceManagerHelper.registerBuiltinResourcePack(
-        MineCells.createId("ribcages"),
-        modContainer,
+    MineCellsRenderers.init(modBus);
+    modBus.addListener(RegisterParticleProvidersEvent.class, MineCellsParticles::initClient);
+
+    // Fabric: ModelLoadingPlugin (extra models) and HandheldItemModelRegistry registrations.
+    // Registered before Gimm1qClient so that its RegisterAdditional listener sees the handheld models.
+    modBus.addListener(ModelEvent.RegisterAdditional.class, event -> {
+      if (CLIENT_CONFIG.keepOriginalGuiModels()) INSTANCE.setupAllHandheldModels();
+      INSTANCE.setupShieldHandheldModels();
+      INSTANCE.loadArrowModels(event);
+      INSTANCE.loadMiscCustomModels(event);
+    });
+    Gimm1qClient.init(modBus);
+
+    modBus.addListener(FMLClientSetupEvent.class, event -> event.enqueueWork(() -> {
+      if (CLIENT_CONFIG.showCritIndicator()) INSTANCE.setupCritIndicator();
+      INSTANCE.setupTentacleWeaponHighlighting();
+      INSTANCE.setupLightningBoltHighlighting();
+      INSTANCE.setupTooltips();
+      // Fabric: ClientLifecycleEvents.CLIENT_STARTED
+      setupScreenShakeModifiers(CLIENT_CONFIG.screenShake().global);
+    }));
+
+    // Fabric: ResourceManagerHelper.registerBuiltinResourcePack(..., ResourcePackActivationType.NORMAL)
+    modBus.addListener(AddPackFindersEvent.class, event -> {
+      if (event.getPackType() != PackType.CLIENT_RESOURCES) return;
+      event.addPackFinders(
+        MineCells.createId("resourcepacks/ribcages"),
+        PackType.CLIENT_RESOURCES,
         Component.literal("[Mine Cells]").setStyle(Style.EMPTY.withColor(ChatFormatting.RED))
           .append(Component.literal(" Ribcages").setStyle(Style.EMPTY.withColor(ChatFormatting.GOLD))),
-        ResourcePackActivationType.NORMAL
-      ));
+        PackSource.BUILT_IN,
+        false,
+        Pack.Position.TOP
+      );
+    });
+
+    PortSmokeCheck.init();
+  }
+
+  /**
+   * Port self-check: logs when the title screen is first reached and, with
+   * {@code -Dminecells.port.exitOnTitle=true}, closes the game a few ticks later.
+   */
+  private static final class PortSmokeCheck {
+    private static boolean reached = false;
+    private static int exitCountdown = -1;
+
+    private static void init() {
+      NeoForge.EVENT_BUS.addListener(ScreenEvent.Opening.class, event -> {
+        if (reached || !(event.getNewScreen() instanceof TitleScreen)) return;
+        reached = true;
+        MineCells.LOGGER.info("[minecells-port] TITLE_SCREEN_REACHED");
+        if (Boolean.getBoolean("minecells.port.exitOnTitle")) {
+          exitCountdown = 100;
+        }
+      });
+      NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, event -> {
+        if (exitCountdown < 0) return;
+        if (exitCountdown-- == 0) {
+          MineCells.LOGGER.info("[minecells-port] exitOnTitle: stopping the client");
+          Minecraft.getInstance().execute(() -> Minecraft.getInstance().stop());
+        }
+      });
+    }
   }
 
   private void setupTooltips() {
@@ -209,14 +271,11 @@ public class MineCellsClient implements ClientModInitializer {
     );
   }
 
-  private void loadMiscCustomModels() {
-    ModelLoadingPlugin.register(context -> {
-      var miscModels = Stream.of(
-        "conjunctivius/chain",
-        "conjunctivius/dash_chain"
-      ).map(it -> MineCells.createId("misc/" + it)).toList();
-      context.addModels(miscModels);
-    });
+  private void loadMiscCustomModels(ModelEvent.RegisterAdditional context) {
+    Stream.of(
+      "conjunctivius/chain",
+      "conjunctivius/dash_chain"
+    ).map(it -> ModelResourceLocation.standalone(MineCells.createId("misc/" + it))).forEach(context::register);
   }
 
   private void setupTentacleWeaponHighlighting() {
@@ -330,15 +389,11 @@ public class MineCellsClient implements ClientModInitializer {
     }
   }
 
-  private void loadArrowModels() {
-    ModelLoadingPlugin.register(context -> {
-      context.addModels(
-        CustomArrowType
-          .getAllNames()
-          .stream()
-          .map(it -> MineCells.createId("arrow/" + it))
-          .toList()
-      );
-    });
+  private void loadArrowModels(ModelEvent.RegisterAdditional context) {
+    CustomArrowType
+      .getAllNames()
+      .stream()
+      .map(it -> ModelResourceLocation.standalone(MineCells.createId("arrow/" + it)))
+      .forEach(context::register);
   }
 }

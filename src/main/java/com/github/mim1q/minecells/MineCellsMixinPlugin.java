@@ -1,7 +1,7 @@
 package com.github.mim1q.minecells;
 
 import com.google.common.collect.ImmutableMap;
-import net.fabricmc.loader.api.FabricLoader;
+import net.neoforged.fml.loading.LoadingModList;
 import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
@@ -12,8 +12,17 @@ import java.util.Set;
 import java.util.function.Supplier;
 
 public class MineCellsMixinPlugin implements IMixinConfigPlugin {
+  // ModList does not exist yet while mixin configs are processed; LoadingModList does.
+  private static boolean isModLoaded(String id) {
+    return LoadingModList.get().getModFileById(id) != null;
+  }
+
   private static Supplier<Boolean> disableWhenModLoaded(String id) {
-    return () -> !FabricLoader.getInstance().isModLoaded(id);
+    return () -> !isModLoaded(id);
+  }
+
+  private static Supplier<Boolean> enableWhenModLoaded(String id) {
+    return () -> isModLoaded(id);
   }
 
   private static Map.Entry<String, Supplier<Boolean>> mixin(String name, Supplier<Boolean> condition) {
@@ -21,7 +30,13 @@ public class MineCellsMixinPlugin implements IMixinConfigPlugin {
   }
 
   private static final Map<String, Supplier<Boolean>> CONDITIONS = ImmutableMap.ofEntries(
-    mixin("entity.BorderEntityCollisionMixin", disableWhenModLoaded("lithium"))
+    mixin("entity.BorderEntityCollisionMixin", disableWhenModLoaded("lithium")),
+    // Compat mixins (@Pseudo) only make sense when the target mod is present. Their target names were written
+    // against the Fabric builds of these mods, so they stay off unless that mod is installed.
+    mixin("compat.lithium.LithiumEntityCollisionsMixin", enableWhenModLoaded("lithium")),
+    mixin("compat.firstperson.PlayerAnimatorSupportMixin", enableWhenModLoaded("firstperson")),
+    mixin("compat.patchouli.GuiBookEntryMixin", enableWhenModLoaded("patchouli")),
+    mixin("compat.patchouli.RenderEntityIdleAnimationMixin", enableWhenModLoaded("patchouli"))
   );
 
   @Override

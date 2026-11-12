@@ -12,8 +12,7 @@ import com.github.mim1q.minecells.entity.nonliving.obelisk.ConciergeObeliskEntit
 import com.github.mim1q.minecells.entity.nonliving.obelisk.ConjunctiviusObeliskEntity;
 import com.github.mim1q.minecells.entity.nonliving.obelisk.EliteObeliskEntity;
 import com.github.mim1q.minecells.entity.nonliving.projectile.*;
-import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
-import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Entity;
@@ -85,24 +84,29 @@ public final class MineCellsEntities {
   public static final SpawnEggItem SWEEPER_SPAWN_EGG = registerSpawnEgg(SWEEPER, 0x5C73BF, 0xFFCC00);
 
   public static void init() {
-    FabricDefaultAttributeRegistry.register(LEAPING_ZOMBIE, LeapingZombieEntity.createLeapingZombieAttributes());
-    FabricDefaultAttributeRegistry.register(SHOCKER, ShockerEntity.createShockerAttributes());
-    FabricDefaultAttributeRegistry.register(GRENADIER, GrenadierEntity.createGrenadierAttributes());
-    FabricDefaultAttributeRegistry.register(DISGUSTING_WORM, DisgustingWormEntity.createDisgustingWormAttributes());
-    FabricDefaultAttributeRegistry.register(INQUISITOR, InquisitorEntity.createInquisitorAttributes());
-    FabricDefaultAttributeRegistry.register(KAMIKAZE, KamikazeEntity.createKamikazeAttributes());
-    FabricDefaultAttributeRegistry.register(PROTECTOR, ProtectorEntity.createProtectorAttributes());
-    FabricDefaultAttributeRegistry.register(UNDEAD_ARCHER, UndeadArcherEntity.createUndeadArcherAttributes());
-    FabricDefaultAttributeRegistry.register(SHIELDBEARER, ShieldbearerEntity.createShieldbearerAttributes());
-    FabricDefaultAttributeRegistry.register(MUTATED_BAT, MutatedBatEntity.createMutatedBatAttributes());
-    FabricDefaultAttributeRegistry.register(SEWERS_TENTACLE, SewersTentacleEntity.createSewersTentacleAttributes());
-    FabricDefaultAttributeRegistry.register(RANCID_RAT, RancidRatEntity.createRancidRatAttributes());
-    FabricDefaultAttributeRegistry.register(RUNNER, RunnerEntity.createRunnerAttributes());
-    FabricDefaultAttributeRegistry.register(SCORPION, ScorpionEntity.createScorpionAttributes());
-    FabricDefaultAttributeRegistry.register(BUZZCUTTER, FlyEntity.createFlyAttributes());
-    FabricDefaultAttributeRegistry.register(SWEEPER, SweeperEntity.createSweeperAttributes());
-    FabricDefaultAttributeRegistry.register(CONJUNCTIVIUS, ConjunctiviusEntity.createConjunctiviusAttributes());
-    FabricDefaultAttributeRegistry.register(CONCIERGE, ConciergeEntity.createConciergeAttributes());
+    // Entity types are registered by the static initializers above (called inside RegisterEvent).
+  }
+
+  /** Fabric: FabricDefaultAttributeRegistry.register(...) in init(). */
+  public static void registerAttributes(EntityAttributeCreationEvent event) {
+    event.put(LEAPING_ZOMBIE, LeapingZombieEntity.createLeapingZombieAttributes().build());
+    event.put(SHOCKER, ShockerEntity.createShockerAttributes().build());
+    event.put(GRENADIER, GrenadierEntity.createGrenadierAttributes().build());
+    event.put(DISGUSTING_WORM, DisgustingWormEntity.createDisgustingWormAttributes().build());
+    event.put(INQUISITOR, InquisitorEntity.createInquisitorAttributes().build());
+    event.put(KAMIKAZE, KamikazeEntity.createKamikazeAttributes().build());
+    event.put(PROTECTOR, ProtectorEntity.createProtectorAttributes().build());
+    event.put(UNDEAD_ARCHER, UndeadArcherEntity.createUndeadArcherAttributes().build());
+    event.put(SHIELDBEARER, ShieldbearerEntity.createShieldbearerAttributes().build());
+    event.put(MUTATED_BAT, MutatedBatEntity.createMutatedBatAttributes().build());
+    event.put(SEWERS_TENTACLE, SewersTentacleEntity.createSewersTentacleAttributes().build());
+    event.put(RANCID_RAT, RancidRatEntity.createRancidRatAttributes().build());
+    event.put(RUNNER, RunnerEntity.createRunnerAttributes().build());
+    event.put(SCORPION, ScorpionEntity.createScorpionAttributes().build());
+    event.put(BUZZCUTTER, FlyEntity.createFlyAttributes().build());
+    event.put(SWEEPER, SweeperEntity.createSweeperAttributes().build());
+    event.put(CONJUNCTIVIUS, ConjunctiviusEntity.createConjunctiviusAttributes().build());
+    event.put(CONCIERGE, ConciergeEntity.createConciergeAttributes().build());
   }
 
   private static SpawnEggItem registerSpawnEgg(EntityType<? extends Mob> type, int primaryColor, int secondaryColor) {
@@ -119,7 +123,12 @@ public final class MineCellsEntities {
     return Registry.register(
       BuiltInRegistries.ENTITY_TYPE,
       MineCells.createId(name),
-      FabricEntityTypeBuilder.create(spawnGroup, factory).dimensions(dimensions).build()
+      // Same as Fabric's FabricEntityTypeBuilder#build(): sized(w, h), tracking range 5, update interval 3, build(null)
+      EntityType.Builder.of(factory, spawnGroup)
+        .clientTrackingRange(5)
+        .updateInterval(3)
+        .sized(dimensions.width(), dimensions.height())
+        .build(null)
     );
   }
 

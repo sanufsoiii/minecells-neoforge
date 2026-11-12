@@ -1,7 +1,5 @@
 package com.github.mim1q.minecells.cc;
 
-import net.minecraft.network.chat.Component;
-
 import com.github.mim1q.minecells.MineCells;
 import com.github.mim1q.minecells.dimension.MineCellsDimension;
 import com.github.mim1q.minecells.util.MathUtils;
@@ -19,38 +17,93 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Tuple;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.scores.Scoreboard;
 import org.jetbrains.annotations.NotNull;
-import org.ladysnake.cca.api.v3.component.Component;
-import org.ladysnake.cca.api.v3.component.ComponentKey;
-import org.ladysnake.cca.api.v3.component.ComponentRegistry;
-import org.ladysnake.cca.api.v3.component.sync.AutoSyncedComponent;
-import org.ladysnake.cca.api.v3.scoreboard.ScoreboardComponentFactoryRegistry;
-import org.ladysnake.cca.api.v3.scoreboard.ScoreboardComponentInitializer;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.world.level.saveddata.SavedData;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 import java.util.*;
 
 
-public class MineCellsLevelCC implements ScoreboardComponentInitializer {
-  public static final ComponentKey<PortalsCC> PORTALS = ComponentRegistry.getOrCreate(MineCells.createId("portals"), PortalsCC.class);
-  public static final ComponentKey<OverworldEntriesCC> OVERWORLD_ENTRIES = ComponentRegistry.getOrCreate(MineCells.createId("overworld_entries"), OverworldEntriesCC.class);
+/**
+ * Level-wide Mine Cells data. On Fabric this was two Cardinal Components attached to the scoreboard
+ * ({@code minecells:portals}, {@code minecells:overworld_entries}); on NeoForge both are {@link SavedData}
+ * stored in the overworld's data storage, with the same NBT layout. The portals component was auto-synced
+ * to players owning a portal; that sync is done here with a NeoForge payload.
+ */
+public class MineCellsLevelCC {
+  private static final String PORTALS_DATA_NAME = "minecells_portals";
+  private static final String OVERWORLD_ENTRIES_DATA_NAME = "minecells_overworld_entries";
 
-  @Override
-  public void registerScoreboardComponentFactories(ScoreboardComponentFactoryRegistry registry) {
-    registry.registerScoreboardComponent(PORTALS, PortalsCC::new);
-    registry.registerScoreboardComponent(OVERWORLD_ENTRIES, (sb, sv) -> new OverworldEntriesCC());
+  public static void init(IEventBus modBus) {
+    modBus.addListener(RegisterPayloadHandlersEvent.class, event ->
+      event.registrar(MineCells.MOD_ID).playToClient(
+        SyncPortalsS2CPayload.TYPE,
+        SyncPortalsS2CPayload.CODEC,
+        (payload, context) -> PortalsCC.applySyncPacket(payload)
+      )
+    );
+    // CCA synced auto-synced components to players when they joined
+    NeoForge.EVENT_BUS.addListener(PlayerEvent.PlayerLoggedInEvent.class, event -> {
+      if (event.getEntity() instanceof ServerPlayer player) {
+        PortalsCC.get(player.server).syncWith(player);
+      }
+    });
   }
 
-  public static class PortalsCC implements AutoSyncedComponent {
-    private final ArrayList<PortalData> portals = new ArrayList<>();
-    private final HashMap<UUID, List<PortalData>> portalMap = new HashMap<>();
-    private final Scoreboard provider;
-
-    public PortalsCC(Scoreboard provider, MinecraftServer server) {
-      this.provider = provider;
-    }
+  public record SyncPortalsS2CPayload(List<CompoundTag> portals) implements CustomPacketPayload {
+    public static final Type<SyncPortalsS2CPayload> TYPE = new Type<>(MineCells.createId("sync_portals"));
+    public static final StreamCodec<RegistryFriendlyByteBuf, SyncPortalsS2CPayload> CODEC = StreamCodec.composite(
+      ByteBufCodecs.COMPOUND_TAG.apply(ByteBufCodecs.list()),
+      SyncPortalsS2CPayload::portals,
+      SyncPortalsS2CPayload::new
+    );
 
     @Override
+    public @NotNull Type<? extends CustomPacketPayload> type() {
+      return TYPE;
+    }
+  }
+
+  public static class PortalsCC extends SavedData {
+    private static final SavedData.Factory<PortalsCC> FACTORY = new SavedData.Factory<>(
+      PortalsCC::new,
+      (nbt, registryLookup) -> {
+        var data = new PortalsCC();
+        data.readFromNbt(nbt, registryLookup);
+        return data;
+      },
+      null
+    );
+    /** Client-side copy, filled by {@link SyncPortalsS2CPayload}. */
+    private static PortalsCC clientInstance = new PortalsCC();
+
+    private final ArrayList<PortalData> portals = new ArrayList<>();
+    private final HashMap<UUID, List<PortalData>> portalMap = new HashMap<>();
+    private MinecraftServer server;
+
+    public PortalsCC() {
+    }
+
+    public static PortalsCC get(MinecraftServer server) {
+      var data = server.overworld().getDataStorage().computeIfAbsent(FACTORY, PORTALS_DATA_NAME);
+      data.server = server;
+      return data;
+    }
+
+    public static PortalsCC get(Level world) {
+      if (world.getServer() != null) {
+        return get(world.getServer());
+      }
+      return clientInstance;
+    }
+
     public void readFromNbt(CompoundTag nbt, @NotNull HolderLookup.Provider registryLookup) {
       portals.clear();
       portalMap.clear();
@@ -61,7 +114,6 @@ public class MineCellsLevelCC implements ScoreboardComponentInitializer {
       }
     }
 
-    @Override
     public void writeToNbt(@NotNull CompoundTag nbt, @NotNull HolderLookup.Provider registryLookup) {
       var list = new ListTag();
       for (var portal : portals) {
@@ -71,31 +123,41 @@ public class MineCellsLevelCC implements ScoreboardComponentInitializer {
     }
 
     @Override
+    public @NotNull CompoundTag save(@NotNull CompoundTag nbt, @NotNull HolderLookup.Provider registryLookup) {
+      writeToNbt(nbt, registryLookup);
+      return nbt;
+    }
+
     public boolean shouldSyncWith(ServerPlayer player) {
       return portalMap.containsKey(player.getUUID());
     }
 
-    @Override
-    public void writeSyncPacket(RegistryFriendlyByteBuf buf, ServerPlayer recipient) {
+    private SyncPortalsS2CPayload createSyncPacket(ServerPlayer recipient) {
       var list = portalMap.get(recipient.getUUID());
       if (list == null) list = List.of();
+      return new SyncPortalsS2CPayload(list.stream().map(PortalData::createNbt).toList());
+    }
 
-      buf.writeVarInt(list.size());
-      for (var portal : list) {
-        buf.writeNbt(portal.createNbt());
+    private static void applySyncPacket(SyncPortalsS2CPayload payload) {
+      var data = new PortalsCC();
+      for (var portalNbt : payload.portals()) {
+        if (portalNbt == null) continue;
+        data.addPortal(PortalData.fromNbt(portalNbt));
+      }
+      clientInstance = data;
+    }
+
+    private void syncWith(ServerPlayer player) {
+      if (shouldSyncWith(player)) {
+        PacketDistributor.sendToPlayer(player, createSyncPacket(player));
       }
     }
 
-    @Override
-    public void applySyncPacket(RegistryFriendlyByteBuf buf) {
-      portals.clear();
-      portalMap.clear();
-
-      var size = buf.readVarInt();
-      for (int i = 0; i < size; i++) {
-        var portalNbt = buf.readNbt();
-        if (portalNbt == null) continue;
-        addPortal(PortalData.fromNbt(portalNbt));
+    /** Fabric: PORTALS.sync(scoreboard) */
+    private void sync() {
+      if (server == null) return;
+      for (var player : server.getPlayerList().getPlayers()) {
+        syncWith(player);
       }
     }
 
@@ -111,8 +173,9 @@ public class MineCellsLevelCC implements ScoreboardComponentInitializer {
       var pos = MathUtils.getSpiralPosition(index).multiply(1024);
       var portal = new PortalData(player.getUUID(), new BlockPos(pos), EnumSet.noneOf(MineCellsDimension.class));
       addPortal(portal);
+      setDirty();
 
-      PORTALS.sync(provider);
+      sync();
 
       return Optional.of(portal);
     }
@@ -123,16 +186,16 @@ public class MineCellsLevelCC implements ScoreboardComponentInitializer {
     }
 
     public static List<PortalData> getPortals(ServerPlayer player) {
-      return PORTALS.get(player.server.getScoreboard()).portalMap.get(player.getUUID());
+      return get(player.server).portalMap.get(player.getUUID());
     }
 
     public static boolean createPortal(ServerPlayer player) {
-      var component = PORTALS.get(player.server.getScoreboard());
+      var component = get(player.server);
       return component.createPortalDataForPlayer(player).isPresent();
     }
 
     public static PortalData getOrCreatePortal(ServerPlayer player) {
-      var component = PORTALS.get(player.server.getScoreboard());
+      var component = get(player.server);
       var list = component.portalMap.get(player.getUUID());
       if (list == null || list.isEmpty()) {
         return component.createPortalDataForPlayer(player).get();
@@ -143,14 +206,15 @@ public class MineCellsLevelCC implements ScoreboardComponentInitializer {
 
     public static Optional<PortalData> findDataOfPosition(Level world, BlockPos pos) {
       var centerPos = new BlockPos(MathUtils.getClosestMultiplePosition(pos, 1024));
-      return PORTALS.get(world.getScoreboard()).portals.stream().filter(p -> p.runCenter.equals(centerPos)).findFirst();
+      return get(world).portals.stream().filter(p -> p.runCenter.equals(centerPos)).findFirst();
     }
 
     public static void visitDimension(ServerLevel world, BlockPos posOverride, MineCellsDimension dimension) {
       var data = findDataOfPosition(world, posOverride);
       data.ifPresent(it -> it.visitedDimensions.add(dimension));
+      get(world).setDirty();
 
-      PORTALS.sync(world.getScoreboard());
+      get(world).sync();
     }
   }
 
@@ -179,11 +243,25 @@ public class MineCellsLevelCC implements ScoreboardComponentInitializer {
     }
   }
 
-  public static class OverworldEntriesCC implements Component {
+  public static class OverworldEntriesCC extends SavedData {
+    private static final SavedData.Factory<OverworldEntriesCC> FACTORY = new SavedData.Factory<>(
+      OverworldEntriesCC::new,
+      (nbt, registryLookup) -> {
+        var data = new OverworldEntriesCC();
+        data.readFromNbt(nbt, registryLookup);
+        return data;
+      },
+      null
+    );
+
     private final HashMap<UUID, Data> entries = new HashMap<>();
 
+    public static OverworldEntriesCC get(MinecraftServer server) {
+      return server.overworld().getDataStorage().computeIfAbsent(FACTORY, OVERWORLD_ENTRIES_DATA_NAME);
+    }
+
     public static Optional<Data> getPlayerEntrancePoint(ServerPlayer player, BlockPos pos, ServerLevel world) {
-      var entries = OVERWORLD_ENTRIES.get(world.getScoreboard());
+      var entries = get(world.getServer());
       var entry = entries.entries.get(player.getUUID());
       if (entry == null || !entry.entrancePos.equals(pos)) return Optional.empty();
 
@@ -197,15 +275,16 @@ public class MineCellsLevelCC implements ScoreboardComponentInitializer {
       float entranceRot,
       ServerLevel world
     ) {
-      var entries = OVERWORLD_ENTRIES.get(world.getScoreboard());
+      var entries = get(world.getServer());
       entries.entries.put(player.getUUID(), new Data(portalPos, entrancePos, entranceRot));
+      entries.setDirty();
     }
 
     public static Tuple<BlockPos, Float> getPlayerEntrancePos(
       ServerPlayer player
     ) {
       var world = player.serverLevel();
-      var entries = OVERWORLD_ENTRIES.get(world.getScoreboard());
+      var entries = get(world.getServer());
 
       var entry = entries.entries.get(player.getUUID());
       if (entry != null) {
@@ -222,7 +301,6 @@ public class MineCellsLevelCC implements ScoreboardComponentInitializer {
 
     }
 
-    @Override
     public void readFromNbt(CompoundTag tag, @NotNull HolderLookup.Provider registryLookup) {
       entries.clear();
       for (var key : tag.getAllKeys()) {
@@ -238,11 +316,16 @@ public class MineCellsLevelCC implements ScoreboardComponentInitializer {
       }
     }
 
-    @Override
     public void writeToNbt(@NotNull CompoundTag tag, @NotNull HolderLookup.Provider registryLookup) {
       entries.forEach((k, v) -> {
         tag.putLongArray(k.toString(), new long[]{v.posOverride.asLong(), v.entrancePos.asLong(), (long) v.entranceRotation});
       });
+    }
+
+    @Override
+    public @NotNull CompoundTag save(@NotNull CompoundTag tag, @NotNull HolderLookup.Provider registryLookup) {
+      writeToNbt(tag, registryLookup);
+      return tag;
     }
 
     public record Data(BlockPos posOverride, BlockPos entrancePos, float entranceRotation) {

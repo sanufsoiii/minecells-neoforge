@@ -4,7 +4,6 @@ import com.github.mim1q.minecells.MineCells;
 import com.github.mim1q.minecells.block.blockentity.*;
 import com.github.mim1q.minecells.block.portal.DoorwayPortalBlockEntity;
 import com.github.mim1q.minecells.block.portal.TeleporterBlockEntity;
-import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
@@ -61,13 +60,13 @@ public class MineCellsBlockEntities {
 
   private static <T extends BlockEntity> BlockEntityType<T> register(
     String id,
-    FabricBlockEntityTypeBuilder.Factory<T> factory,
+    BlockEntityType.BlockEntitySupplier<T> factory,
     Block... blocks
   ) {
     return Registry.register(
       BuiltInRegistries.BLOCK_ENTITY_TYPE,
       MineCells.createId(id),
-      FabricBlockEntityTypeBuilder.create(factory).addBlocks(blocks).build()
+      BlockEntityType.Builder.of(factory, blocks).build(null)
     );
   }
 }

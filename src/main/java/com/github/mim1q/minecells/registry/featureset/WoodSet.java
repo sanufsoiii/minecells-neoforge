@@ -1,8 +1,7 @@
 package com.github.mim1q.minecells.registry.featureset;
 
 import com.github.mim1q.minecells.MineCells;
-import net.fabricmc.fabric.api.object.builder.v1.block.type.WoodTypeBuilder;
-import net.fabricmc.fabric.api.registry.StrippableBlockRegistry;
+import com.github.mim1q.minecells.registry.MineCellsStrippables;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -28,7 +27,7 @@ import java.util.stream.Stream;
 
 public class WoodSet extends FeatureSet {
   public final BlockSetType blockSetType = new BlockSetType(name);
-  public final WoodType woodType = new WoodTypeBuilder().register(MineCells.createId(name), blockSetType);
+  public final WoodType woodType = WoodType.register(new WoodType(MineCells.createId(name).toString(), blockSetType)); // = WoodTypeBuilder defaults
 
   public final Block planks = registerBlockWithItem(name + "_planks", new Block(defaultBlockSettings()));
   public final RotatedPillarBlock log = registerBlockWithItem(name + "_log", new RotatedPillarBlock(defaultBlockSettings()));
@@ -57,8 +56,8 @@ public class WoodSet extends FeatureSet {
     Supplier<BlockBehaviour.Properties> defaultBlockSettings
   ) {
     super(identifier, defaultItemSettings, defaultBlockSettings);
-    StrippableBlockRegistry.register(log, strippedLog);
-    StrippableBlockRegistry.register(wood, strippedWood);
+    MineCellsStrippables.register(log, strippedLog);
+    MineCellsStrippables.register(wood, strippedWood);
   }
 
   public List<Block> getBlocks() {
