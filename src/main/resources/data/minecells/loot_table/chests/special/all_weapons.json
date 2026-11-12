@@ -1,0 +1,1 @@
+{"pools":[{"rolls":1,"entries":[{"type":"minecraft:loot_table","weight":2,"value":"minecells:chests/special/melee_weapons"},{"type":"minecraft:loot_table","weight":2,"value":"minecells:chests/special/ranged_weapons"},{"type":"minecraft:loot_table","weight":1,"value":"minecells:chests/special/shields"}]}]}

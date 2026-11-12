@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","pattern":["  A"," M ","M  "],"key":{"A":{"item":"minecells:arcane_goo"},"M":{"item":"minecells:molten_chunk"}},"result":{"count":4,"id":"minecraft:blaze_rod"}}

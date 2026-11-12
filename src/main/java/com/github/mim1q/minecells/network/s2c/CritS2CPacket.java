@@ -1,0 +1,8 @@
+package com.github.mim1q.minecells.network.s2c;
+
+import net.minecraft.world.phys.Vec3;
+
+public record CritS2CPacket(
+  Vec3 pos
+) {
+}

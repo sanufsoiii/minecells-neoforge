@@ -1,0 +1,1 @@
+{"display":{"icon":{"id":"minecells:vine_rune"},"title":{"translate":"advancements.minecells.vine_rune"},"description":{"translate":"advancements.minecells.vine_rune.description"}},"parent":"minecells:promenade","criteria":{"vine_rune":{"trigger":"minecraft:impossible","conditions":{}}},"requirements":[["vine_rune"]]}
