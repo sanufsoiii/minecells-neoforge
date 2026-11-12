@@ -1,6 +1,5 @@
 package dev.mim1q.gimm1q.client.highlight.crosshair;
 
-import net.minecraft.util.profiling.jfr.Environment;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;

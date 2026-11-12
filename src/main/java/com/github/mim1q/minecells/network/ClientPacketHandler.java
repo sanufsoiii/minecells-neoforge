@@ -1,6 +1,5 @@
 package com.github.mim1q.minecells.network;
 
-import net.minecraft.util.profiling.jfr.Environment;
 
 import com.github.mim1q.minecells.block.ShockwaveBlock;
 import com.github.mim1q.minecells.block.blockentity.SpawnerRuneBlockEntity;

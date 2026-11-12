@@ -1,6 +1,5 @@
 package com.github.mim1q.minecells.config;
 
-import net.minecraft.util.profiling.jfr.Environment;
 
 import blue.endless.jankson.Comment;
 import io.wispforest.owo.config.annotation.Config;

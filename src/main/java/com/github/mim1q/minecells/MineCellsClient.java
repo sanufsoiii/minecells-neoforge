@@ -1,6 +1,5 @@
 package com.github.mim1q.minecells;
 
-import net.minecraft.util.profiling.jfr.Environment;
 
 import com.github.mim1q.minecells.config.MineCellsClientConfig;
 import com.github.mim1q.minecells.item.weapon.bow.CustomArrowShooter;

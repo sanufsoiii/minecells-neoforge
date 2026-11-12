@@ -1,9 +1,8 @@
 package dev.mim1q.gimm1q.client.highlight.gui;
 
-import net.minecraft.util.profiling.jfr.Environment;
 
-import net.fabricmc.fabric.api.event.Event;
-import net.fabricmc.fabric.api.event.EventFactory;
+import dev.mim1q.gimm1q.event.Event;
+import dev.mim1q.gimm1q.event.EventFactory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
