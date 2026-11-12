@@ -1,5 +1,7 @@
 package com.github.mim1q.minecells.client.render.blockentity.portal;
 
+import net.minecraft.client.model.Model;
+
 import com.github.mim1q.minecells.MineCells;
 import com.github.mim1q.minecells.block.portal.TeleporterBlock;
 import com.github.mim1q.minecells.block.portal.TeleporterBlockEntity;

@@ -1,7 +1,7 @@
 package dev.mim1q.gimm1q.screenshake;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
+import net.minecraft.util.profiling.jfr.Environment;
+
 
 /**
  * Client-side accessor to make a {@link net.minecraft.client.player.LocalPlayer}'s camera shake
@@ -19,7 +19,7 @@ import net.fabricmc.api.Environment;
  * called from the client-side.
  * </p>
  */
-@Environment(EnvType.CLIENT)
+
 public interface ScreenShakeAccessor {
     /**
      * Shakes the player's camera.

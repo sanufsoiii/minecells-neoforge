@@ -1,5 +1,7 @@
 package com.github.mim1q.minecells.client.render.model;
 
+import net.minecraft.client.model.EntityModel;
+
 import com.github.mim1q.minecells.entity.FlyEntity;
 import com.github.mim1q.minecells.util.MathUtils;
 import com.mojang.blaze3d.vertex.PoseStack;

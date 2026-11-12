@@ -1,5 +1,7 @@
 package com.github.mim1q.minecells.client.render.model.nonliving;
 
+import net.minecraft.client.model.EntityModel;
+
 import com.github.mim1q.minecells.entity.nonliving.ElevatorEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;

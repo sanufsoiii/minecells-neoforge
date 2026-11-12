@@ -1,5 +1,7 @@
 package com.github.mim1q.minecells.network;
 
+import net.minecraft.util.profiling.jfr.Environment;
+
 import com.github.mim1q.minecells.block.ShockwaveBlock;
 import com.github.mim1q.minecells.block.blockentity.SpawnerRuneBlockEntity;
 import com.github.mim1q.minecells.client.gui.ConjunctiviusClientBossBar;
@@ -19,8 +21,6 @@ import io.wispforest.owo.network.OwoNetChannel;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.LerpingBossEvent;
 import net.minecraft.client.gui.screens.Screen;
@@ -38,7 +38,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-@Environment(EnvType.CLIENT)
+
 public class ClientPacketHandler {
   public static final OwoNetChannel CHANNEL = ServerPacketHandler.CHANNEL;
 

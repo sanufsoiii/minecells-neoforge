@@ -1,14 +1,14 @@
 package dev.mim1q.gimm1q.client.highlight.crosshair;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
+import net.minecraft.util.profiling.jfr.Environment;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.ApiStatus;
 
 @ApiStatus.Internal
-@Environment(EnvType.CLIENT)
+
 public class CrosshairTipDrawerImpl implements CrosshairTipDrawer {
     public static final CrosshairTipDrawerImpl INSTANCE = new CrosshairTipDrawerImpl();
     private GuiGraphics drawContext = null;

@@ -1,5 +1,7 @@
 package com.github.mim1q.minecells.client.render.model.conjunctivius;
 
+import net.minecraft.client.model.EntityModel;
+
 import com.github.mim1q.minecells.entity.boss.ConjunctiviusEntity;
 import com.github.mim1q.minecells.util.MathUtils;
 import com.mojang.blaze3d.vertex.PoseStack;

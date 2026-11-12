@@ -1,5 +1,7 @@
 package com.github.mim1q.minecells.client.render.model.nonliving.projectile;
 
+import net.minecraft.client.model.EntityModel;
+
 import com.github.mim1q.minecells.entity.nonliving.projectile.GrenadeEntity;
 import com.google.common.collect.ImmutableList;
 import com.mojang.blaze3d.vertex.PoseStack;

@@ -1,5 +1,7 @@
 package com.github.mim1q.minecells.client.render.blockentity;
 
+import net.minecraft.client.model.Model;
+
 import com.github.mim1q.minecells.block.FlagBlock;
 import com.github.mim1q.minecells.block.FlagBlock.Placement;
 import com.github.mim1q.minecells.block.blockentity.FlagBlockEntity;

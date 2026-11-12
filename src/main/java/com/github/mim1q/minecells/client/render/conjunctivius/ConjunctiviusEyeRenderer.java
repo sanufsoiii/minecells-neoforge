@@ -1,5 +1,7 @@
 package com.github.mim1q.minecells.client.render.conjunctivius;
 
+import net.minecraft.client.model.EntityModel;
+
 import com.github.mim1q.minecells.MineCells;
 import com.github.mim1q.minecells.client.render.model.conjunctivius.ConjunctiviusEntityModel;
 import com.github.mim1q.minecells.entity.boss.ConjunctiviusEntity;

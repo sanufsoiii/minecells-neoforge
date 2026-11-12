@@ -1,7 +1,7 @@
 package dev.mim1q.gimm1q.client.highlight;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
+import net.minecraft.util.profiling.jfr.Environment;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
@@ -14,7 +14,7 @@ import net.minecraft.world.phys.Vec3;
  *
  * @see HighlightDrawerCallback
  */
-@Environment(EnvType.CLIENT)
+
 public interface HighlightDrawer {
     /**
      * Draws a highlight around the given Box.

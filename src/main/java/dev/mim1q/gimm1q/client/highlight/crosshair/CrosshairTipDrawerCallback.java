@@ -1,7 +1,7 @@
 package dev.mim1q.gimm1q.client.highlight.crosshair;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
+import net.minecraft.util.profiling.jfr.Environment;
+
 import net.fabricmc.fabric.api.event.Event;
 import net.fabricmc.fabric.api.event.EventFactory;
 import net.minecraft.world.entity.player.Player;
@@ -26,7 +26,7 @@ import net.minecraft.world.entity.player.Player;
  * }</pre>
  */
 @FunctionalInterface
-@Environment(EnvType.CLIENT)
+
 public interface CrosshairTipDrawerCallback {
     Event<CrosshairTipDrawerCallback> EVENT = EventFactory.createArrayBacked(
         CrosshairTipDrawerCallback.class,

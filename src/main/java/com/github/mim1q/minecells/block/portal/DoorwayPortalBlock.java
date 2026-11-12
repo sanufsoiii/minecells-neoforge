@@ -1,5 +1,8 @@
 package com.github.mim1q.minecells.block.portal;
 
+import net.minecraft.util.RandomSource;
+import net.minecraft.util.StringRepresentable;
+
 import com.github.mim1q.minecells.MineCells;
 import com.github.mim1q.minecells.dimension.MineCellsDimension;
 import com.github.mim1q.minecells.registry.MineCellsBlockEntities;
