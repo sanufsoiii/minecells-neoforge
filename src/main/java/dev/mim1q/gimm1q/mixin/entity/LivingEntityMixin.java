@@ -20,7 +20,7 @@ import net.minecraft.world.item.Items;
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin {
     @Shadow
-    public abstract ItemStack getActiveItem();
+    public abstract ItemStack getUseItem();
 
     @Unique
     private boolean gimm1q$preventRemovingCurrentEffect = false;
@@ -34,7 +34,7 @@ public abstract class LivingEntityMixin {
     )
     private void gimm1q$wrapOnStatusEffectRemoved(LivingEntity instance, MobEffectInstance effect, Operation<Void> original) {
         if (
-            getActiveItem().is(Items.MILK_BUCKET)
+            getUseItem().is(Items.MILK_BUCKET)
             && effect.getEffect() instanceof ExtendedStatusEffect extendedEffect
             && !extendedEffect.canBeCuredWithMilk()
         ) {

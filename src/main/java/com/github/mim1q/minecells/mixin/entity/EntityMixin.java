@@ -20,8 +20,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Entity.class)
 public abstract class EntityMixin implements EntityAccessor, Nameable, EntityAccess, CommandSource {
-  @Shadow public abstract Vec3 getPos();
-  @Shadow public abstract float getBodyYaw();
+  @Shadow public abstract Vec3 position();
+  @Shadow public abstract float getVisualRotationYInDegrees();
   @Shadow public abstract boolean isAlwaysTicking();
 
   @Accessor("dimensions")
@@ -32,8 +32,8 @@ public abstract class EntityMixin implements EntityAccessor, Nameable, EntityAcc
   private void updatePassengerPosition(Entity passenger, Entity.MoveFunction positionUpdater, CallbackInfo ci) {
     if (passenger instanceof TentacleWeaponEntity && this.isAlwaysTicking()) {
       double zOffset = ((Player) (Object) this).getMainArm() == HumanoidArm.RIGHT ? -0.35D : 0.35D;
-      Vec3 pos = this.getPos();
-      float yaw = this.getBodyYaw();
+      Vec3 pos = this.position();
+      float yaw = this.getVisualRotationYInDegrees();
       Vec3 offset = MathUtils.vectorRotateY(new Vec3(0.0D, 1.0D, zOffset), MathUtils.radians(yaw));
       positionUpdater.accept(passenger, pos.x + offset.x, pos.y + offset.y, pos.z + offset.z);
       ci.cancel();

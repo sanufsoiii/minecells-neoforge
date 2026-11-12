@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(LivingEntity.class)
 public abstract class ShieldLivingEntityMixin extends Entity {
-  @Shadow public abstract ItemStack getActiveItem();
+  @Shadow public abstract ItemStack getUseItem();
 
   private ShieldLivingEntityMixin(EntityType<?> type, Level world) {
     super(type, world);
@@ -26,7 +26,7 @@ public abstract class ShieldLivingEntityMixin extends Entity {
     cancellable = true
   )
   private void minecells$cancelIsBlocking(CallbackInfoReturnable<Boolean> cir) {
-    if (getActiveItem().getItem() instanceof CustomShieldItem) {
+    if (getUseItem().getItem() instanceof CustomShieldItem) {
       cir.setReturnValue(false);
     }
   }

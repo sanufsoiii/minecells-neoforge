@@ -23,7 +23,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class MineCellsBorderEntityMixin implements Nameable, EntityAccess, CommandSource, MineCellsBorderEntity {
   @Shadow public int tickCount;
   @Shadow public abstract BlockPos blockPosition();
-  @Shadow public Level world;
+  @Shadow private Level level;
   @Shadow public abstract void stopRiding();
 
   @Unique
@@ -36,7 +36,7 @@ public abstract class MineCellsBorderEntityMixin implements Nameable, EntityAcce
 
   @Inject(method = "tick", at = @At("HEAD"))
   public void minecells$updateBorderOnTick(CallbackInfo ci) {
-    if (MineCellsDimension.isMineCellsDimension(world)) {
+    if (MineCellsDimension.isMineCellsDimension(level)) {
       if (tickCount % 20 == 0) {
         var pos = MathUtils.getClosestMultiplePosition(blockPosition(), 1024);
         minecellsBorder.setCenter(pos.getX() + 0.5D, pos.getZ() + 0.5D);
