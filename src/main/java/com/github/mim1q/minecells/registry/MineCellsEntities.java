@@ -123,12 +123,13 @@ public final class MineCellsEntities {
     return Registry.register(
       BuiltInRegistries.ENTITY_TYPE,
       MineCells.createId(name),
-      // Same as Fabric's FabricEntityTypeBuilder#build(): sized(w, h), tracking range 5, update interval 3, build(null)
+      // Same as Fabric's FabricEntityTypeBuilder#build(): sized(w, h), tracking range 5, update interval 3.
+      // Fabric passes null to build(); vanilla on NeoForge looks the id up in the datafixer schema and needs it.
       EntityType.Builder.of(factory, spawnGroup)
         .clientTrackingRange(5)
         .updateInterval(3)
         .sized(dimensions.width(), dimensions.height())
-        .build(null)
+        .build(MineCells.createId(name).toString())
     );
   }
 

@@ -141,6 +141,14 @@ public class MineCellsClient {
       NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, event -> {
         if (exitCountdown < 0) return;
         if (exitCountdown-- == 0) {
+          // Load every mixin target now, so injection failures in classes that are normally only loaded
+          // in-world (entities, server player, ...) show up in this run's log as well.
+          // (opt-in: the audit also logs harmless "already classloaded" errors for other mods' targets)
+          if (Boolean.getBoolean("minecells.port.mixinAudit")) {
+            MineCells.LOGGER.info("[minecells-port] running mixin audit");
+            org.spongepowered.asm.mixin.MixinEnvironment.getCurrentEnvironment().audit();
+            MineCells.LOGGER.info("[minecells-port] mixin audit finished");
+          }
           MineCells.LOGGER.info("[minecells-port] exitOnTitle: stopping the client");
           Minecraft.getInstance().execute(() -> Minecraft.getInstance().stop());
         }

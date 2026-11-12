@@ -158,6 +158,7 @@ public class MineCellsRenderers {
 
   private static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
     EXTRA_LAYERS.forEach(event::registerLayerDefinition);
+    event.registerLayerDefinition(KING_STATUE_LAYER, KingStatueModel::getTexturedModelData); // was in initBlocks() upstream
     event.registerLayerDefinition(LEAPING_ZOMBIE_LAYER, LeapingZombieEntityModel::getTexturedModelData);
     event.registerLayerDefinition(SHOCKER_LAYER, ShockerEntityModel::getTexturedModelData);
     event.registerLayerDefinition(GRENADIER_LAYER, GrenadierEntityModel::getTexturedModelData);
