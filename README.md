@@ -1,0 +1,45 @@
+# Mine Cells: Unofficial NeoForge Port
+
+Unofficial port of **[Mine Cells](https://github.com/mim1q/MineCells)** by **Mim1q** (Fabric 1.21.1, version 2.0.3) to **NeoForge 1.21.1**.
+
+## Status: early alpha
+
+The port builds and the client starts to the main menu without errors. **Gameplay has not been tested in a world yet**: expect bugs, and please report them (see below). Dedicated server has not been tested either.
+
+## Requirements
+
+- Minecraft 1.21.1, NeoForge 21.1.200 or newer
+- [owo-lib](https://modrinth.com/mod/owo-lib) for NeoForge
+- Optional: Patchouli (guide book)
+
+The gimm1q library (MIT, also by Mim1q) is built into the port.
+
+## Getting textures, models and sounds
+
+Mine Cells textures and models are **All Rights Reserved** by Mim1q. They are **not included** in this port.
+
+1. Download the original **Mine Cells 2.0.3** for **Fabric 1.21.1** yourself: [CurseForge](https://www.curseforge.com/minecraft/mc-mods/minecells/files) or [Modrinth](https://modrinth.com/mod/minecells/version/2.0.3).
+2. Put the downloaded `.jar` into your `resourcepacks` folder. **Not** into `mods`.
+
+On startup the port finds the jar and loads **only its client assets** (textures, models, sounds, translations) as a built-in resource pack. Nothing is downloaded by the mod itself. Without the jar the game works, but items and blocks are purple-black, and a one-time notice on the title screen explains what to do.
+
+## Building
+
+Requires JDK 21.
+
+```bash
+./gradlew build
+```
+
+The mod jar is in `build/libs/`.
+
+## Reporting bugs
+
+This is an **unofficial** port. Please **do not** report its bugs to Mim1q or on the original issue tracker. Use this repository instead: https://github.com/sanufsoiii/minecells-neoforge/issues
+
+## License and credits
+
+- Mine Cells was created by **Mim1q**: https://github.com/mim1q/MineCells. All gameplay design, art, sounds and names belong to them.
+- This port is not affiliated with or endorsed by the original author.
+- Code: **MIT**, same as the original code (see `LICENSE`, `LICENSE-MINECELLS-CODE-MIT`, `LICENSE-GIMM1Q-MIT` and `CREDITS-ORIGINAL.md`).
+- Folder `_excluded/` keeps original Fabric-only code (data generators, integrations with mods that have no NeoForge 1.21.1 version) for reference; it is not compiled.
