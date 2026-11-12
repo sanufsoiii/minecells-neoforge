@@ -1,5 +1,7 @@
 package com.github.mim1q.minecells.client.render.nonliving.projectile;
 
+import net.minecraft.client.resources.model.ModelResourceLocation;
+
 import com.github.mim1q.minecells.MineCells;
 import com.github.mim1q.minecells.entity.nonliving.projectile.CustomArrowEntity;
 import com.github.mim1q.minecells.item.weapon.bow.CustomArrowType;
@@ -20,7 +22,7 @@ public class CustomArrowEntityRenderer extends EntityRenderer<CustomArrowEntity>
   public CustomArrowEntityRenderer(EntityRendererProvider.Context ctx) {
     super(ctx);
     CustomArrowType.getAllNames().forEach(name -> {
-      var model = ctx.getModelManager().getModel(MineCells.createId("arrow/" + name));
+      var model = ctx.getModelManager().getModel(ModelResourceLocation.standalone(MineCells.createId("arrow/" + name)));
       MODELS.put(CustomArrowType.get(name), model);
     });
   }
@@ -47,7 +49,7 @@ public class CustomArrowEntityRenderer extends EntityRenderer<CustomArrowEntity>
   }
 
   @Override
-  public ResourceLocation getTexture(CustomArrowEntity entity) {
+  public ResourceLocation getTextureLocation(CustomArrowEntity entity) {
     return null;
   }
 }

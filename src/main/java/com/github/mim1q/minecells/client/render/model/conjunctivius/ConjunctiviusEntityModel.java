@@ -92,7 +92,7 @@ public class ConjunctiviusEntityModel extends EntityModel<ConjunctiviusEntity> {
   }
 
   @Override
-  public void setAngles(ConjunctiviusEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
+  public void setupAnim(ConjunctiviusEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
 
   }
 

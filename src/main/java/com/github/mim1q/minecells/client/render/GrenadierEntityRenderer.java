@@ -22,7 +22,7 @@ public class GrenadierEntityRenderer extends MineCellsEntityRenderer<GrenadierEn
   }
 
   @Override
-  public ResourceLocation getTexture(GrenadierEntity entity) {
+  public ResourceLocation getTextureLocation(GrenadierEntity entity) {
     return TEXTURE;
   }
 }

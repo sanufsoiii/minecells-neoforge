@@ -16,7 +16,7 @@ public class MutatedBatEntityRenderer extends MineCellsEntityRenderer<MutatedBat
   }
 
   @Override
-  public ResourceLocation getTexture(MutatedBatEntity entity) {
+  public ResourceLocation getTextureLocation(MutatedBatEntity entity) {
     return TEXTURE;
   }
 }

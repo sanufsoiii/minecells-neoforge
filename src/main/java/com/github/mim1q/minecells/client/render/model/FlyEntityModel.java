@@ -38,7 +38,7 @@ public class FlyEntityModel<T extends FlyEntity> extends EntityModel<T> {
   }
 
   @Override
-  public void setAngles(T entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
+  public void setupAnim(T entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
     leftWing[0].zRot = (float) Math.sin(animationProgress * 0.5F) * 0.75F;
     leftWing[1].zRot = (float) Math.sin(animationProgress * 0.5F - 0.8F);
     body.y = (float) Math.sin(animationProgress * 0.5F + 1.5F) * 2.0F;

@@ -78,7 +78,7 @@ public class CellCrafterBlockEntity extends MineCellsBlockEntity implements Menu
       setCooldown(cooldown - 1);
     } else if (!craftedItems.isEmpty()) {
       var itemStack = craftedItems.poll();
-      popResource(world, pos.above(), itemStack);
+      net.minecraft.world.level.block.Block.popResource(world, pos.above(), itemStack);
       setCooldown(10);
       world.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.5f, 0.8f + world.random.nextFloat() * 0.4f);
 

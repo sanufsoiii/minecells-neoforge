@@ -128,7 +128,7 @@ public class ServerPacketHandler {
             );
             return;
           }
-          var output = cellForgeRecipe.craft(new PlayerInventoryInput(player.getInventory()), player.level().registryAccess());
+          var output = cellForgeRecipe.assemble(new PlayerInventoryInput(player.getInventory()), player.level().registryAccess());
           if (output == null) {
             MineCells.LOGGER.warn(
               "Player {} tried to craft {} but failed",

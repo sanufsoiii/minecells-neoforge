@@ -18,7 +18,7 @@ public class SweeperEntityRenderer extends MobRenderer<SweeperEntity, SweeperEnt
   }
 
   @Override
-  public ResourceLocation getTexture(SweeperEntity entity) {
+  public ResourceLocation getTextureLocation(SweeperEntity entity) {
     return TEXTURE;
   }
 }

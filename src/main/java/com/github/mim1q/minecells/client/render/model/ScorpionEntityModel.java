@@ -205,7 +205,7 @@ public class ScorpionEntityModel extends EntityModel<ScorpionEntity> {
   }
 
   @Override
-  public void setAngles(ScorpionEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
+  public void setupAnim(ScorpionEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
     AnimationUtils.rotateHead(headYaw, headPitch, this.head);
 
     this.shouldRender = !entity.isSleeping();

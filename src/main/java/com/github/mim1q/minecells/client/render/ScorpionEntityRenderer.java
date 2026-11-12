@@ -24,7 +24,7 @@ public class ScorpionEntityRenderer extends MineCellsEntityRenderer<ScorpionEnti
   }
 
   @Override
-  public ResourceLocation getTexture(ScorpionEntity entity) {
+  public ResourceLocation getTextureLocation(ScorpionEntity entity) {
     return TEXTURE;
   }
 

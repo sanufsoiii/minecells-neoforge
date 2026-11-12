@@ -46,7 +46,7 @@ public class ConjunctiviusTentacleRenderer extends RenderLayer<ConjunctiviusEnti
       matrices.scale(-1.0F, -1.0F, 1.0F);
       this.model.setOffset(offset * 256);
       offset++;
-      this.model.setAngles(entity, limbAngle, limbDistance, entity.isForDisplay() ? 140F : (animationProgress * 0.75F), headYaw, headPitch);
+      this.model.setupAnim(entity, limbAngle, limbDistance, entity.isForDisplay() ? 140F : (animationProgress * 0.75F), headYaw, headPitch);
       boolean hurt = entity.hurtTime > 0;
       this.model.renderToBuffer(matrices, vertexConsumers.getBuffer(layer), light, OverlayTexture.pack(0.0F, hurt), 0xFFFFFFFF);
       matrices.popPose();
@@ -77,7 +77,7 @@ public class ConjunctiviusTentacleRenderer extends RenderLayer<ConjunctiviusEnti
     }
 
     @Override
-    public void setAngles(ConjunctiviusEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
+    public void setupAnim(ConjunctiviusEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
       SewersTentacleEntityModel.wiggleTentacle(this.segments, animationProgress, 10, this.offset, 0);
     }
 

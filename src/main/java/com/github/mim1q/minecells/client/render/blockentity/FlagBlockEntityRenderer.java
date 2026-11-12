@@ -101,7 +101,7 @@ public class FlagBlockEntityRenderer implements BlockEntityRenderer<FlagBlockEnt
   }
 
   @Override
-  public boolean rendersOutsideBoundingBox(FlagBlockEntity blockEntity) {
+  public boolean shouldRenderOffScreen(FlagBlockEntity blockEntity) {
     return true;
   }
 

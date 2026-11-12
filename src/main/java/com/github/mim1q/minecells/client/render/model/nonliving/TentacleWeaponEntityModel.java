@@ -37,7 +37,7 @@ public class TentacleWeaponEntityModel extends EntityModel<TentacleWeaponEntity>
   }
 
   @Override
-  public void setAngles(TentacleWeaponEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
+  public void setupAnim(TentacleWeaponEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
     float tickDelta = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
     this.main.yRot = MathUtils.radians(entity.getViewYRot(tickDelta));
     this.main.xRot = MathUtils.radians(-entity.getViewXRot(tickDelta));

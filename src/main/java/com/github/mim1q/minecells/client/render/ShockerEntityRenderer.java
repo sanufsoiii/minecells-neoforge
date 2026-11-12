@@ -23,7 +23,7 @@ public class ShockerEntityRenderer extends MineCellsEntityRenderer<ShockerEntity
   }
 
   @Override
-  public ResourceLocation getTexture(ShockerEntity entity) {
+  public ResourceLocation getTextureLocation(ShockerEntity entity) {
     return TEXTURE;
   }
 }

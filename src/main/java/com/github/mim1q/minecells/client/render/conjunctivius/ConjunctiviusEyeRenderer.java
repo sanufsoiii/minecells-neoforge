@@ -51,7 +51,7 @@ public class ConjunctiviusEyeRenderer extends RenderLayer<ConjunctiviusEntity, C
     matrices.pushPose();
     {
       matrices.translate(0.0F, 0.2F, -15.5F / 16.0F);
-      this.model.setAngles(entity, limbAngle, limbDistance, animationProgress, headYaw, headPitch);
+      this.model.setupAnim(entity, limbAngle, limbDistance, animationProgress, headYaw, headPitch);
       RenderType renderLayer = RenderType.entityCutout(this.getTexture(entity));
       VertexConsumer vertexConsumer = vertexConsumers.getBuffer(renderLayer);
       this.model.renderToBuffer(matrices, vertexConsumer, 0xF000F0, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF);
@@ -136,7 +136,7 @@ public class ConjunctiviusEyeRenderer extends RenderLayer<ConjunctiviusEntity, C
     }
 
     @Override
-    public void setAngles(ConjunctiviusEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
+    public void setupAnim(ConjunctiviusEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
       if (entity.isForDisplay()) {
         this.eye.setPos(2.5F, 0.0F, -0.01F);
         this.highlight.setPos(1.0F, -5.0F, -0.25F);

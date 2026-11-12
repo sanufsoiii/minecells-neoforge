@@ -39,7 +39,7 @@ public class ConjunctiviusProjectileEntityModel extends EntityModel<Conjunctiviu
   }
 
   @Override
-  public void setAngles(ConjunctiviusProjectileEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
+  public void setupAnim(ConjunctiviusProjectileEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
     this.root.xRot = MathUtils.radians(-180.0F + entity.getXRot());
     this.root.yRot = MathUtils.radians(-entity.getYRot());
     this.main.zRot = ((int)(-entity.tickCount * 0.5F) % 4) * Mth.HALF_PI;

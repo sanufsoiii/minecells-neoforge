@@ -128,7 +128,7 @@ public class RancidRatEntityModel extends EntityModel<RancidRatEntity> {
   }
 
   @Override
-  public void setAngles(RancidRatEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
+  public void setupAnim(RancidRatEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
     AnimationUtils.rotateHead(headYaw, headPitch, this.head);
     ratWalk(limbAngle, limbDistance, this.root, this.body, this.leftHindLeg, this.rightHindLeg, this.leftFrontLeg, this.rightFrontLeg);
 

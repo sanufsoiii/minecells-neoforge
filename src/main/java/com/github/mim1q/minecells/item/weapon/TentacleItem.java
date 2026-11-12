@@ -107,7 +107,7 @@ public class TentacleItem extends CustomMeleeWeapon implements WeaponWithAbility
     if (
       entityRaycast != null
         && entityRaycast.getType() != HitResult.Type.MISS
-        && entityRaycast.getPos().squaredDistanceTo(entity.getEyePosition()) >= minDistance * minDistance
+        && entityRaycast.getLocation().distanceToSqr(entity.getEyePosition()) >= minDistance * minDistance
     ) {
       this.hitResult = entityRaycast;
       return;

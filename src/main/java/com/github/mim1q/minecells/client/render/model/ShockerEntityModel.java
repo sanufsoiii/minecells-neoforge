@@ -104,7 +104,7 @@ public class ShockerEntityModel extends EntityModel<ShockerEntity> {
   }
 
   @Override
-  public void setAngles(ShockerEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
+  public void setupAnim(ShockerEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
     float multiplier = entity.isAuraCharging() || entity.isAuraReleasing() ? 15.0F : 1.0F;
 
     this.base.y = -5.0F + Mth.sin(animationProgress * 0.1F) * 4.0F;

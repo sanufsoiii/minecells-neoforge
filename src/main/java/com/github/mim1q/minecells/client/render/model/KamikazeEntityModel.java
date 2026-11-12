@@ -83,7 +83,7 @@ public class KamikazeEntityModel extends EntityModel<KamikazeEntity> {
   }
 
   @Override
-  public void setAngles(KamikazeEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
+  public void setupAnim(KamikazeEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
     if (entity.isSleeping()) {
       this.lowerLeftWing.yRot = 45.0F * DEG_TO_RAD;
       this.upperLeftWing.xRot = 120.0F * DEG_TO_RAD;

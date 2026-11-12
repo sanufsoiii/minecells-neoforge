@@ -64,7 +64,7 @@ public class InquisitorEntityRenderer extends MineCellsEntityRenderer<Inquisitor
   }
 
   @Override
-  public ResourceLocation getTexture(InquisitorEntity entity) {
+  public ResourceLocation getTextureLocation(InquisitorEntity entity) {
     return TEXTURE;
   }
 }

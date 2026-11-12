@@ -126,7 +126,7 @@ public class InquisitorEntityModel extends EntityModel<InquisitorEntity> {
   }
 
   @Override
-  public void setAngles(InquisitorEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
+  public void setupAnim(InquisitorEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
 
     AnimationUtils.rotateHead(headYaw, headPitch, this.head);
     AnimationUtils.bipedWalk(limbAngle * 2.0F, limbDistance, this.root, this.rightLeg, this.leftLeg, this.rightArm, this.leftArm, this.upperTorso, this.waist);

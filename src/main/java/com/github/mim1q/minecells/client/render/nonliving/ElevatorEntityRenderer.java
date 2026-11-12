@@ -26,7 +26,7 @@ public class ElevatorEntityRenderer extends EntityRenderer<ElevatorEntity> {
   }
 
   @Override
-  public ResourceLocation getTexture(ElevatorEntity entity) {
+  public ResourceLocation getTextureLocation(ElevatorEntity entity) {
     return TEXTURE;
   }
 

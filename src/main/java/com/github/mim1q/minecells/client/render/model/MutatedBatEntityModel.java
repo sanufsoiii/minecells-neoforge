@@ -85,7 +85,7 @@ public class MutatedBatEntityModel extends EntityModel<MutatedBatEntity> {
   }
 
   @Override
-  public void setAngles(MutatedBatEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
+  public void setupAnim(MutatedBatEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
     this.root.xRot = headPitch * DEG_TO_RAD;
     this.root.yRot = headYaw * DEG_TO_RAD;
 

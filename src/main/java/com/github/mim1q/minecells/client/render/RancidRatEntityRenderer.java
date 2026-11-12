@@ -22,7 +22,7 @@ public class RancidRatEntityRenderer extends MineCellsEntityRenderer<RancidRatEn
   }
 
   @Override
-  public ResourceLocation getTexture(RancidRatEntity entity) {
+  public ResourceLocation getTextureLocation(RancidRatEntity entity) {
     return TEXTURE;
   }
 }

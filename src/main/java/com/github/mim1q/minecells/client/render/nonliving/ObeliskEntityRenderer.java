@@ -37,7 +37,7 @@ public class ObeliskEntityRenderer extends EntityRenderer<ObeliskEntity> {
       matrices.translate(0.0F, -1.5F, 0.0F);
       matrices.mulPose(new Quaternionf().rotationY(MathUtils.radians(yaw)));
       float animationProgress = entity.tickCount + tickDelta;
-      this.model.setAngles(entity, 0.0F, 0.0F, animationProgress, 0.0F, 0.0F);
+      this.model.setupAnim(entity, 0.0F, 0.0F, animationProgress, 0.0F, 0.0F);
       VertexConsumer vertexConsumer = vertexConsumers.getBuffer(RenderType.entityCutout(texture));
       this.model.renderToBuffer(matrices, vertexConsumer, light, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF);
       VertexConsumer glowVertexConsumer = vertexConsumers.getBuffer(RenderType.entityTranslucentEmissive(texture));
@@ -56,7 +56,7 @@ public class ObeliskEntityRenderer extends EntityRenderer<ObeliskEntity> {
   }
 
   @Override
-  public ResourceLocation getTexture(ObeliskEntity entity) {
+  public ResourceLocation getTextureLocation(ObeliskEntity entity) {
     return texture;
   }
 }

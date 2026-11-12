@@ -91,7 +91,7 @@ public class ProtectorEntityModel extends EntityModel<ProtectorEntity> {
   }
 
   @Override
-  public void setAngles(ProtectorEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
+  public void setupAnim(ProtectorEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
     float angle = animationProgress * 10.0F;
     float x = (float) Math.sin(angle * DEG_TO_RAD);
     float y = (float) Math.cos(angle * DEG_TO_RAD);
