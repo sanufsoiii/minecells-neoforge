@@ -19,7 +19,7 @@ public class FlyEntityRenderer<T extends FlyEntity> extends MineCellsEntityRende
   }
 
   @Override
-  public ResourceLocation getTexture(T entity) {
+  public ResourceLocation getTextureLocation(T entity) {
     return texture;
   }
 }

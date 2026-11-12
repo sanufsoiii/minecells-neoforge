@@ -18,7 +18,7 @@ public class UndeadArcherEntityRenderer extends MineCellsEntityRenderer<UndeadAr
   }
 
   @Override
-  public ResourceLocation getTexture(UndeadArcherEntity entity) {
+  public ResourceLocation getTextureLocation(UndeadArcherEntity entity) {
     return TEXTURE;
   }
 }

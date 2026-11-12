@@ -39,7 +39,7 @@ public abstract class AbstractGrenadeEntityModel<E extends GrenadeEntity> extend
   }
 
   @Override
-  public void setAngles(E entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
+  public void setupAnim(E entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
   }
 
   @Override

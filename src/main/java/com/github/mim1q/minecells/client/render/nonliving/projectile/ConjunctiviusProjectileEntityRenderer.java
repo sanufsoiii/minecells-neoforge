@@ -37,7 +37,7 @@ public class ConjunctiviusProjectileEntityRenderer extends EntityRenderer<Conjun
   }
 
   @Override
-  public ResourceLocation getTexture(ConjunctiviusProjectileEntity entity) {
+  public ResourceLocation getTextureLocation(ConjunctiviusProjectileEntity entity) {
     return TEXTURE;
   }
 }

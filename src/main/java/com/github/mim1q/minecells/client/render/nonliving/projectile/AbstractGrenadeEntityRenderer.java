@@ -43,7 +43,7 @@ public abstract class AbstractGrenadeEntityRenderer<E extends GrenadeEntity> ext
   }
 
   @Override
-  public ResourceLocation getTexture(GrenadeEntity entity) {
+  public ResourceLocation getTextureLocation(GrenadeEntity entity) {
     return this.texture;
   }
 }

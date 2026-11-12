@@ -84,7 +84,7 @@ public class SewersTentacleEntityModel extends EntityModel<SewersTentacleEntity>
   }
 
   @Override
-  public void setAngles(SewersTentacleEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
+  public void setupAnim(SewersTentacleEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
     wiggleTentacle(this.segments, animationProgress, 15.0F * entity.wobble.getValue(), entity.getId(), entity.wobbleOffset.getValue() * 0.2F);
     var belowGround = entity.isForDisplay() ? 0.75f : entity.belowGround.getValue();
     this.root.y = 24.0F - belowGround * 16.0F + 8.5F;

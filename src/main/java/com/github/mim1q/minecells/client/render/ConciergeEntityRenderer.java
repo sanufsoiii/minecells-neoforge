@@ -19,17 +19,17 @@ public class ConciergeEntityRenderer extends LivingEntityRenderer<ConciergeEntit
   }
 
   @Override
-  protected float getLyingAngle(ConciergeEntity entity) {
+  protected float getFlipDegrees(ConciergeEntity entity) {
     return 0F;
   }
 
   @Override
-  public ResourceLocation getTexture(ConciergeEntity entity) {
+  public ResourceLocation getTextureLocation(ConciergeEntity entity) {
     return TEXTURE;
   }
 
   @Override
-  protected boolean hasLabel(ConciergeEntity livingEntity) {
+  protected boolean shouldShowName(ConciergeEntity livingEntity) {
     return false;
   }
 }

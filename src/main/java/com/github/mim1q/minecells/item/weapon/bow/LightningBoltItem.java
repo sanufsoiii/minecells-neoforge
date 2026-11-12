@@ -239,9 +239,13 @@ public class LightningBoltItem extends Item implements CritIndicator {
       : (LivingEntity) world.getEntity(LegacyUtil.getOrCreateNbt(stack).getInt("targetId"));
   }
 
+  // Fabric: allowComponentsUpdateAnimation(...) -> false (no re-equip animation when only the components change)
   @Override
-  public boolean allowComponentsUpdateAnimation(Player player, InteractionHand hand, ItemStack oldStack, ItemStack newStack) {
-    return false;
+  public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+    if (!slotChanged && ItemStack.isSameItem(oldStack, newStack)) {
+      return false;
+    }
+    return super.shouldCauseReequipAnimation(oldStack, newStack, slotChanged);
   }
 
   public static int getLightningColor(int ticks) {

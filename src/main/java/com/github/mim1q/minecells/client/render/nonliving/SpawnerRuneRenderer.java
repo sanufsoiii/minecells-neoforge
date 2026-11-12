@@ -70,7 +70,7 @@ public interface SpawnerRuneRenderer {
     }
 
     @Override
-    public ResourceLocation getTexture(SpawnerRuneEntity entity) {
+    public ResourceLocation getTextureLocation(SpawnerRuneEntity entity) {
       return TEXTURE;
     }
   }

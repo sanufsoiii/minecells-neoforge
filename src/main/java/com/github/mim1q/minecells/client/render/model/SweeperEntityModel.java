@@ -45,7 +45,7 @@ public class SweeperEntityModel extends EntityModel<SweeperEntity> {
   }
 
   @Override
-  public void setAngles(SweeperEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
+  public void setupAnim(SweeperEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
     lowerTorso.xRot = radians(10F) + wobble(animationProgress, 0.1F, 5F);
     upperTorso.xRot = radians(10F) + wobble(animationProgress, 0.1F, 5F, -15F);
     lowerTorso.zRot = radians(-10F + limbDistance * 35F);

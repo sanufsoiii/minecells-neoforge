@@ -41,7 +41,7 @@ public class ScorpionSpitEntityRenderer extends EntityRenderer<ScorpionSpitEntit
   }
 
   @Override
-  public ResourceLocation getTexture(ScorpionSpitEntity entity) {
+  public ResourceLocation getTextureLocation(ScorpionSpitEntity entity) {
     return TEXTURE;
   }
 }

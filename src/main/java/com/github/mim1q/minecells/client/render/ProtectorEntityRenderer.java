@@ -93,7 +93,7 @@ public class ProtectorEntityRenderer extends MineCellsEntityRenderer<ProtectorEn
   }
 
   @Override
-  public ResourceLocation getTexture(ProtectorEntity entity) {
+  public ResourceLocation getTextureLocation(ProtectorEntity entity) {
     return TEXTURE;
   }
 }

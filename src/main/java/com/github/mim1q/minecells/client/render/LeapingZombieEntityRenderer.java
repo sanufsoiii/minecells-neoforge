@@ -22,7 +22,7 @@ public class LeapingZombieEntityRenderer extends MineCellsEntityRenderer<Leaping
   }
 
   @Override
-  public ResourceLocation getTexture(LeapingZombieEntity entity) {
+  public ResourceLocation getTextureLocation(LeapingZombieEntity entity) {
     return TEXTURE;
   }
 }

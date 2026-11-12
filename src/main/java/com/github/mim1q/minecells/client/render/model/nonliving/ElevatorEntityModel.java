@@ -39,7 +39,7 @@ public class ElevatorEntityModel extends EntityModel<ElevatorEntity> {
   }
 
   @Override
-  public void setAngles(ElevatorEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
+  public void setupAnim(ElevatorEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
 
   }
 

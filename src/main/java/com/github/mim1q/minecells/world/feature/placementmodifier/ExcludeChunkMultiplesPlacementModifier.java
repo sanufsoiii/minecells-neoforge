@@ -33,7 +33,7 @@ public class ExcludeChunkMultiplesPlacementModifier extends PlacementModifier {
   }
 
   @Override
-  public Stream<BlockPos> count(PlacementContext context, RandomSource random, BlockPos pos) {
+  public Stream<BlockPos> getPositions(PlacementContext context, RandomSource random, BlockPos pos) {
     ChunkPos chunkPos = new ChunkPos(pos);
     return (chunkPos.x % multiple == 0 && chunkPos.z % multiple == 0) ? Stream.empty() : Stream.of(pos);
   }

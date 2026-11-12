@@ -72,7 +72,7 @@ public record CellForgeRecipe(
   }
 
   @Override
-  public ItemStack craft(PlayerInventoryInput input, HolderLookup.Provider lookup) {
+  public ItemStack assemble(PlayerInventoryInput input, HolderLookup.Provider lookup) {
     var inventory = input.inventory();
 
     for (var ingredient : ingredients.entrySet()) {

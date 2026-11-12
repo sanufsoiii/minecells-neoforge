@@ -62,7 +62,7 @@ public class TentacleWeaponEntityRenderer extends EntityRenderer<TentacleWeaponE
   }
 
   @Override
-  public ResourceLocation getTexture(TentacleWeaponEntity entity) {
+  public ResourceLocation getTextureLocation(TentacleWeaponEntity entity) {
     return TEXTURE;
   }
 }

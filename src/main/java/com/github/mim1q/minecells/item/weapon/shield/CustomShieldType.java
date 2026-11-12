@@ -105,7 +105,7 @@ public class CustomShieldType {
 
   private static void applyBleedingAround(Player user, Vec3 pos) {
     var entities = user.level().getEntities(
-      null,
+      (net.minecraft.world.entity.Entity) null,
       AABB.ofSize(pos, 8, 8, 8),
       entity ->
         entity.distanceToSqr(pos) <= 16

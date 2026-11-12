@@ -20,7 +20,7 @@ public class SewersTentacleEntityRenderer extends MineCellsEntityRenderer<Sewers
   }
 
   @Override
-  public ResourceLocation getTexture(SewersTentacleEntity entity) {
+  public ResourceLocation getTextureLocation(SewersTentacleEntity entity) {
     return switch (entity.getVariant()) {
       default -> TEXTURE_BLUE;
       case 1 -> TEXTURE_RED;
@@ -40,7 +40,7 @@ public class SewersTentacleEntityRenderer extends MineCellsEntityRenderer<Sewers
   }
 
   @Override
-  protected float getLyingAngle(SewersTentacleEntity entity) {
+  protected float getFlipDegrees(SewersTentacleEntity entity) {
     return 0.0F;
   }
 }

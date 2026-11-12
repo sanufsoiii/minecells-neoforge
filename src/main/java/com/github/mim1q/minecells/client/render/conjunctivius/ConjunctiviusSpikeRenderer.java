@@ -45,7 +45,7 @@ public class ConjunctiviusSpikeRenderer extends RenderLayer<ConjunctiviusEntity,
     for (MathUtils.PosRotScale posRotScale : this.posRotScales) {
       matrices.pushPose();
       posRotScale.apply(matrices);
-      this.model.setAngles(entity, limbAngle, limbDistance, animationProgress, headYaw, headPitch);
+      this.model.setupAnim(entity, limbAngle, limbDistance, animationProgress, headYaw, headPitch);
       boolean hurt = entity.hurtTime > 0;
       this.model.renderToBuffer(matrices, vertexConsumers.getBuffer(model.renderType(TEXTURE)), light, OverlayTexture.pack(0.0F, hurt), 0xFFFFFFFF);
       matrices.popPose();
@@ -87,7 +87,7 @@ public class ConjunctiviusSpikeRenderer extends RenderLayer<ConjunctiviusEntity,
     }
 
     @Override
-    public void setAngles(ConjunctiviusEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
+    public void setupAnim(ConjunctiviusEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
       entity.spikeOffset.update(animationProgress);
       this.spike.y = entity.spikeOffset.getValue();
     }

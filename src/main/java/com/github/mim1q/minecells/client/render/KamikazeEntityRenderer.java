@@ -15,7 +15,7 @@ public class KamikazeEntityRenderer extends MineCellsEntityRenderer<KamikazeEnti
   }
 
   @Override
-  public ResourceLocation getTexture(KamikazeEntity entity) {
+  public ResourceLocation getTextureLocation(KamikazeEntity entity) {
     return TEXTURE;
   }
 }

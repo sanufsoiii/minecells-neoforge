@@ -133,7 +133,7 @@ public class ShieldbearerEntityModel extends EntityModel<ShieldbearerEntity> imp
   }
 
   @Override
-  public void setAngles(ShieldbearerEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
+  public void setupAnim(ShieldbearerEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
     AnimationUtils.rotateHead(headYaw, headPitch, this.head);
     AnimationUtils.bipedWalk(limbAngle, limbDistance, this.root, this.rightLeg, this.leftLeg, this.rightArm, this.leftArm, this.lowerTorso, this.upperTorso);
 

@@ -12,6 +12,15 @@ base {
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
+configurations {
+    owoInterfaceInjection { transitive = false }
+}
+
+var extractOwoInterfaceInjections = tasks.register('extractOwoInterfaceInjections', Copy) {
+    from({ zipTree(configurations.owoInterfaceInjection.singleFile) }) { include 'interfaces.json' }
+    into layout.buildDirectory.dir('owoInterfaceInjection')
+}
+
 neoForge {
     version = project.neo_version
 
@@ -21,6 +30,12 @@ neoForge {
     }
 
     // src/main/resources/META-INF/accesstransformer.cfg is picked up automatically
+
+    // owo-lib ships interface injection data (interfaces.json): e.g. AbstractWidget -> owo ComponentStub,
+    // so owo's ButtonComponent etc. are owo UI Components at compile time (Loom did this on Fabric).
+    interfaceInjectionData {
+        from(extractOwoInterfaceInjections.map { it.destinationDir.toPath().resolve('interfaces.json').toFile() })
+    }
 
     runs {
         client {
@@ -63,6 +78,7 @@ dependencies {
     // Annotation processor generates the MineCellsConfig wrapper from @Config models.
     implementation "io.wispforest:owo-lib-neoforge:${owo_version}"
     annotationProcessor "io.wispforest:owo-lib-neoforge:${owo_version}"
+    owoInterfaceInjection "io.wispforest:owo-lib-neoforge:${owo_version}"
 
     // Crunch: math-expression library used by gimm1q value calculators (bundled, like upstream).
     implementation "com.github.Redempt:Crunch:${crunch_version}"

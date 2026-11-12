@@ -107,7 +107,7 @@ public class MineCellsBlocks {
     BlockBehaviour.Properties
       .ofFullCopy(Blocks.FIRE)
       .lightLevel(s -> 0)
-      .emissiveRendering(Blocks::always)
+      .emissiveRendering((state, world, pos) -> true) // = private Blocks::always (opened by Fabric API's AW)
       .noTerrainParticles()
       .sound(SoundType.EMPTY),
     false

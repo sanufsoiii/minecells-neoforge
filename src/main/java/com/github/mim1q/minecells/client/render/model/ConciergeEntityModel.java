@@ -47,7 +47,7 @@ public class ConciergeEntityModel extends EntityModel<ConciergeEntity> {
   }
 
   @Override
-  public void setAngles(ConciergeEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
+  public void setupAnim(ConciergeEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
     entityAlive = entity.isAlive();
     root.getAllParts().forEach(ModelPart::resetPose);
 

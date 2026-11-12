@@ -19,7 +19,7 @@ public class RunnerEntityRenderer extends MineCellsEntityRenderer<RunnerEntity, 
   }
 
   @Override
-  public ResourceLocation getTexture(RunnerEntity entity) {
+  public ResourceLocation getTextureLocation(RunnerEntity entity) {
     return TEXTURE;
   }
 }

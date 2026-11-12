@@ -1,5 +1,7 @@
 package com.github.mim1q.minecells.client.render.conjunctivius;
 
+import net.minecraft.client.resources.model.ModelResourceLocation;
+
 import com.github.mim1q.minecells.MineCells;
 import com.github.mim1q.minecells.client.render.model.conjunctivius.ConjunctiviusEntityModel;
 import com.github.mim1q.minecells.entity.ai.goal.TimedActionGoal;
@@ -33,8 +35,8 @@ public class ConjunctiviusChainRenderer extends RenderLayer<ConjunctiviusEntity,
      ModelManager modelManager
   ) {
     super(context);
-    model = modelManager.getModel(MODEL_ID);
-    dashModel = modelManager.getModel(DASH_MODEL_ID);
+    model = modelManager.getModel(ModelResourceLocation.standalone(MODEL_ID));
+    dashModel = modelManager.getModel(ModelResourceLocation.standalone(DASH_MODEL_ID));
   }
 
   @Override

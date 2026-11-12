@@ -55,12 +55,12 @@ public class ConjunctiviusEntityRenderer extends MobRenderer<ConjunctiviusEntity
   }
 
   @Override
-  protected float getLyingAngle(ConjunctiviusEntity entity) {
+  protected float getFlipDegrees(ConjunctiviusEntity entity) {
     return 0.0F;
   }
 
   @Override
-  public ResourceLocation getTexture(ConjunctiviusEntity entity) {
+  public ResourceLocation getTextureLocation(ConjunctiviusEntity entity) {
     return TEXTURE;
   }
 }

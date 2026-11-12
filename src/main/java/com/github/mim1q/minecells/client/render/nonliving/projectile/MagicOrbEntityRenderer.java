@@ -42,7 +42,7 @@ public class MagicOrbEntityRenderer extends EntityRenderer<MagicOrbEntity> {
   }
 
   @Override
-  public ResourceLocation getTexture(MagicOrbEntity entity) {
+  public ResourceLocation getTextureLocation(MagicOrbEntity entity) {
     return null;
   }
 

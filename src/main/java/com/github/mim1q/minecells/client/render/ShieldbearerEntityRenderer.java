@@ -19,7 +19,7 @@ public class ShieldbearerEntityRenderer extends MineCellsEntityRenderer<Shieldbe
   }
 
   @Override
-  public ResourceLocation getTexture(ShieldbearerEntity entity) {
+  public ResourceLocation getTextureLocation(ShieldbearerEntity entity) {
     return TEXTURE;
   }
 

@@ -128,7 +128,7 @@ public class RunnerEntityModel extends EntityModel<RunnerEntity> {
   }
 
   @Override
-  public void setAngles(RunnerEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
+  public void setupAnim(RunnerEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
 
     // Default / walking pose
     AnimationUtils.rotateHead(headYaw, headPitch, this.head);

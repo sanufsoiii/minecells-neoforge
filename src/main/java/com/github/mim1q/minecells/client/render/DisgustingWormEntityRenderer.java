@@ -22,7 +22,7 @@ public class DisgustingWormEntityRenderer extends MineCellsEntityRenderer<Disgus
   }
 
   @Override
-  public ResourceLocation getTexture(DisgustingWormEntity entity) {
+  public ResourceLocation getTextureLocation(DisgustingWormEntity entity) {
     return TEXTURE;
   }
 }

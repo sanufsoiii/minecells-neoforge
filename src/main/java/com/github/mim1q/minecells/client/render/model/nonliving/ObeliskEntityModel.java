@@ -40,7 +40,7 @@ public class ObeliskEntityModel extends EntityModel<ObeliskEntity> {
   }
 
   @Override
-  public void setAngles(ObeliskEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
+  public void setupAnim(ObeliskEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
     var bury = entity.bury.update(animationProgress);
     this.main.y = 24.0F + bury;
     this.glowMain.y = 24.0F + bury;

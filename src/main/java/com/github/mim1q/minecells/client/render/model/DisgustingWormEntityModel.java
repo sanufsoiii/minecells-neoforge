@@ -147,7 +147,7 @@ public class DisgustingWormEntityModel extends EntityModel<DisgustingWormEntity>
   }
 
   @Override
-  public void setAngles(DisgustingWormEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
+  public void setupAnim(DisgustingWormEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
     this.limbAngle = limbAngle;
     this.limbDistance = limbDistance;
   }
