@@ -123,3 +123,9 @@ tasks.withType(JavaCompile).configureEach {
     options.release = 21
     options.compilerArgs += ['-Xmaxerrs', '100000', '-Xmaxwarns', '0']
 }
+
+jar {
+    from('LICENSE-MINECELLS-CODE-MIT') { into 'META-INF/licenses' }
+    from('LICENSE-GIMM1Q-MIT') { into 'META-INF/licenses' }
+    from('CREDITS-ORIGINAL.md') { into 'META-INF/licenses' }
+}
