@@ -1,14 +1,20 @@
 package com.github.mim1q.minecells.registry;
 
 import com.github.mim1q.minecells.command.*;
-import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 public class MineCellsCommands {
   public static void init() {
-    CommandRegistrationCallback.EVENT.register(CellsCommand::register);
-    CommandRegistrationCallback.EVENT.register(SpawnerRuneCommand::register);
-    CommandRegistrationCallback.EVENT.register(MineCellsDumpCommand::register);
-    CommandRegistrationCallback.EVENT.register(MineCellsTeleportCommand::register);
-    CommandRegistrationCallback.EVENT.register(SpecialPointCommand::register);
+    NeoForge.EVENT_BUS.addListener(RegisterCommandsEvent.class, event -> {
+      var dispatcher = event.getDispatcher();
+      var registryAccess = event.getBuildContext();
+      var environment = event.getCommandSelection();
+      CellsCommand.register(dispatcher, registryAccess, environment);
+      SpawnerRuneCommand.register(dispatcher, registryAccess, environment);
+      MineCellsDumpCommand.register(dispatcher, registryAccess, environment);
+      MineCellsTeleportCommand.register(dispatcher, registryAccess, environment);
+      SpecialPointCommand.register(dispatcher, registryAccess, environment);
+    });
   }
 }

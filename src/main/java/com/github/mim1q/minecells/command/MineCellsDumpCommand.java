@@ -8,7 +8,7 @@ import com.google.gson.JsonElement;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.serialization.JsonOps;
-import net.fabricmc.loader.api.FabricLoader;
+import net.neoforged.fml.loading.FMLPaths;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -29,11 +29,11 @@ public class MineCellsDumpCommand {
 
   private static int dumpPortals(CommandContext<CommandSourceStack> context) {
     var world = context.getSource().getLevel();
-    var component = MineCellsLevelCC.PORTALS.get(world.getScoreboard());
+    var component = MineCellsLevelCC.PortalsCC.get(world.getServer());
     var nbt = new CompoundTag();
     component.writeToNbt(nbt, world.registryAccess());
 
-    var path = FabricLoader.getInstance().getGameDir().resolve("minecells_dumps/portals.json");
+    var path = FMLPaths.GAMEDIR.get().resolve("minecells_dumps/portals.json");
     try {
       var json = NbtOps.INSTANCE.convertTo(JsonOps.INSTANCE, nbt);
       if (!Files.exists(path.getParent())) {

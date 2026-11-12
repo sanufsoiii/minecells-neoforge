@@ -10,7 +10,7 @@ import com.github.mim1q.minecells.util.MathUtils;
 import com.github.mim1q.minecells.util.ParticleUtils;
 import com.github.mim1q.minecells.util.animation.AnimationProperty;
 import java.util.List;
-import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
+import com.github.mim1q.minecells.util.PlayerLookupUtil;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -153,7 +153,7 @@ public abstract class ObeliskEntity extends Entity {
         if (getActivationItem() != null) {
           stack.setCount(stack.getCount() - 1);
         }
-        PlayerLookup.tracking(this).forEach((player) ->
+        PlayerLookupUtil.tracking(this).forEach((player) ->
           ServerPacketHandler.CHANNEL.serverHandle(player).send(new ObeliskActivationS2CPacket(this.getId())));
       }
       return InteractionResult.SUCCESS;

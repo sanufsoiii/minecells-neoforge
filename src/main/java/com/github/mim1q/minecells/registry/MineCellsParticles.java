@@ -6,8 +6,7 @@ import com.github.mim1q.minecells.particle.colored.ColoredParticle;
 import com.github.mim1q.minecells.particle.colored.ColoredParticleType;
 import com.github.mim1q.minecells.particle.electric.ElectricParticle;
 import com.github.mim1q.minecells.particle.electric.ElectricParticleType;
-import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
-import net.fabricmc.fabric.api.particle.v1.FabricParticleTypes;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.minecraft.client.particle.FlameParticle;
 import net.minecraft.core.Registry;
 import net.minecraft.core.particles.SimpleParticleType;
@@ -15,11 +14,11 @@ import net.minecraft.core.registries.BuiltInRegistries;
 
 public class MineCellsParticles {
 
-  public static final SimpleParticleType AURA = FabricParticleTypes.simple();
-  public static final SimpleParticleType EXPLOSION = FabricParticleTypes.simple();
-  public static final SimpleParticleType PROTECTOR = FabricParticleTypes.simple();
-  public static final SimpleParticleType CHARGE = FabricParticleTypes.simple();
-  public static final SimpleParticleType FLY = FabricParticleTypes.simple();
+  public static final SimpleParticleType AURA = new SimpleParticleType(false);
+  public static final SimpleParticleType EXPLOSION = new SimpleParticleType(false);
+  public static final SimpleParticleType PROTECTOR = new SimpleParticleType(false);
+  public static final SimpleParticleType CHARGE = new SimpleParticleType(false);
+  public static final SimpleParticleType FLY = new SimpleParticleType(false);
   public static final ColoredParticleType SPECKLE = ColoredParticleType.create();
   public static final ColoredParticleType FALLING_LEAF = ColoredParticleType.create();
   public static final ElectricParticleType ELECTRICITY = ElectricParticleType.create();
@@ -41,17 +40,17 @@ public class MineCellsParticles {
     Registry.register(BuiltInRegistries.PARTICLE_TYPE, MineCells.createId("rising_bubble"), RISING_BUBBLE);
   }
 
-  public static void initClient() {
-    ParticleFactoryRegistry.getInstance().register(AURA, FlameParticle.Provider::new);
-    ParticleFactoryRegistry.getInstance().register(EXPLOSION, ExplosionParticle.Factory::new);
-    ParticleFactoryRegistry.getInstance().register(PROTECTOR, ProtectorParticle.Factory::new);
-    ParticleFactoryRegistry.getInstance().register(CHARGE, ChargeParticle.Factory::new);
-    ParticleFactoryRegistry.getInstance().register(FLY, FlyParticle.Factory::new);
-    ParticleFactoryRegistry.getInstance().register(SPECKLE, ColoredParticle.createFactory(SpeckleParticle::new));
-    ParticleFactoryRegistry.getInstance().register(FALLING_LEAF, ColoredParticle.createFactory(FallingLeafParticle::new));
-    ParticleFactoryRegistry.getInstance().register(ELECTRICITY, ElectricParticle.Factory::new);
-    ParticleFactoryRegistry.getInstance().register(DROP, ColoredParticle.createFactory(DropParticle::new));
-    ParticleFactoryRegistry.getInstance().register(SMALL_DROP, ColoredParticle.createFactory(SmallDropParticle::new));
-    ParticleFactoryRegistry.getInstance().register(RISING_BUBBLE, ColoredParticle.createFactory(RisingBubbleParticle::new));
+  public static void initClient(RegisterParticleProvidersEvent event) {
+    event.registerSpriteSet(AURA, FlameParticle.Provider::new);
+    event.registerSpriteSet(EXPLOSION, ExplosionParticle.Factory::new);
+    event.registerSpriteSet(PROTECTOR, ProtectorParticle.Factory::new);
+    event.registerSpriteSet(CHARGE, ChargeParticle.Factory::new);
+    event.registerSpriteSet(FLY, FlyParticle.Factory::new);
+    event.registerSpriteSet(SPECKLE, ColoredParticle.createFactory(SpeckleParticle::new));
+    event.registerSpriteSet(FALLING_LEAF, ColoredParticle.createFactory(FallingLeafParticle::new));
+    event.registerSpriteSet(ELECTRICITY, ElectricParticle.Factory::new);
+    event.registerSpriteSet(DROP, ColoredParticle.createFactory(DropParticle::new));
+    event.registerSpriteSet(SMALL_DROP, ColoredParticle.createFactory(SmallDropParticle::new));
+    event.registerSpriteSet(RISING_BUBBLE, ColoredParticle.createFactory(RisingBubbleParticle::new));
   }
 }

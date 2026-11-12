@@ -11,7 +11,7 @@ import com.github.mim1q.minecells.registry.MineCellsEntities;
 import com.github.mim1q.minecells.registry.MineCellsItems;
 import com.github.mim1q.minecells.registry.MineCellsSounds;
 import com.github.mim1q.minecells.util.ParticleUtils;
-import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
+import com.github.mim1q.minecells.util.PlayerLookupUtil;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -227,7 +227,7 @@ public class ElevatorEntity extends Entity {
         level().addFreshEntity(entity);
       }
       this.playSound(SoundEvents.WOOD_BREAK, 1.0F, 1.0F);
-      for (ServerPlayer player : PlayerLookup.tracking(this)) {
+      for (ServerPlayer player : PlayerLookupUtil.tracking(this)) {
         ServerPacketHandler.CHANNEL.serverHandle(player).send(new ElevatorDestroyedS2CPacket(position()));
       }
       super.kill();

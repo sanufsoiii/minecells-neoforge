@@ -2,7 +2,7 @@ package com.github.mim1q.minecells.util;
 
 import com.github.mim1q.minecells.MineCells;
 import com.github.mim1q.minecells.config.CommonConfigModel.ForceServerThreadMode;
-import net.fabricmc.loader.api.FabricLoader;
+import net.neoforged.fml.ModList;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.portal.DimensionTransition;
@@ -14,7 +14,7 @@ public class TeleportUtils {
   private static boolean shouldRunOnMainThread() {
     var config = MineCells.COMMON_CONFIG.teleportForceMainThread();
     if (config == ForceServerThreadMode.DEFAULT) {
-      return FabricLoader.getInstance().isModLoaded("c2me");
+      return ModList.get().isLoaded("c2me");
     }
 
     return config == ForceServerThreadMode.ALWAYS;

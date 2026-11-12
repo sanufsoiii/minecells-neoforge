@@ -13,6 +13,11 @@ import net.minecraft.world.level.material.FluidState;
 
 public abstract class AncientSewageFluid extends AbstractSewageFluid {
   @Override
+  public net.neoforged.neoforge.fluids.FluidType getFluidType() {
+    return MineCellsFluids.ANCIENT_SEWAGE_TYPE;
+  }
+
+  @Override
   public Fluid getFlowing() {
     return MineCellsFluids.FLOWING_ANCIENT_SEWAGE;
   }

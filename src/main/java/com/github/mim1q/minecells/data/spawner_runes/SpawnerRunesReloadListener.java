@@ -3,7 +3,7 @@ package com.github.mim1q.minecells.data.spawner_runes;
 import com.github.mim1q.minecells.MineCells;
 import com.google.gson.JsonParser;
 import com.mojang.serialization.JsonOps;
-import net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener;
+import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import java.io.IOException;
@@ -13,12 +13,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class SpawnerRunesReloadListener implements SimpleSynchronousResourceReloadListener {
+public class SpawnerRunesReloadListener implements ResourceManagerReloadListener {
   private final Map<ResourceLocation, SpawnerRuneData> data = new HashMap<>();
 
   @Override
-  public ResourceLocation getFabricId() {
-    return MineCells.createId("spawner_runes");
+  public String getName() {
+    return MineCells.createId("spawner_runes").toString();
   }
 
   @Override

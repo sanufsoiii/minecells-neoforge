@@ -5,7 +5,6 @@ import com.github.mim1q.minecells.registry.MineCellsSounds;
 import com.github.mim1q.minecells.util.LegacyUtil;
 import dev.mim1q.gimm1q.valuecalculators.parameters.ValueCalculatorContext;
 import dev.mim1q.gimm1q.valuecalculators.parameters.ValueCalculatorParameter;
-import net.fabricmc.fabric.api.item.v1.EnchantingContext;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -175,24 +174,31 @@ public class CustomBowItem extends ProjectileWeaponItem implements CustomArrowSh
     return 1.0f - multiplier * 0.15f;
   }
 
-  @Override
-  public boolean canBeEnchantedWith(
-    ItemStack stack,
-    Holder<Enchantment> enchantment,
-    EnchantingContext context
-  ) {
+  // Fabric: FabricItem#canBeEnchantedWith(stack, enchantment, EnchantingContext).
+  // ACCEPTABLE context (anvil, commands) -> supportsEnchantment; PRIMARY context (enchanting table) -> isPrimaryItemFor.
+  private static boolean isExtraBowEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
     var enchantId = enchantment.unwrapKey().orElseThrow();
-    if (
-      enchantId == Enchantments.INFINITY && stack.is(BOWS_ACCEPTING_INFINITY)
-        || enchantId == Enchantments.PUNCH && stack.is(BOWS_ACCEPTING_PUNCH)
-        || enchantId == Enchantments.POWER && stack.is(BOWS_ACCEPTING_POWER)
-        || enchantId == Enchantments.FLAME && stack.is(BOWS_ACCEPTING_FLAME)
-        || enchantId == Enchantments.QUICK_CHARGE && stack.is(BOWS_ACCEPTING_QUICK_CHARGE)
-    ) {
+    return enchantId == Enchantments.INFINITY && stack.is(BOWS_ACCEPTING_INFINITY)
+      || enchantId == Enchantments.PUNCH && stack.is(BOWS_ACCEPTING_PUNCH)
+      || enchantId == Enchantments.POWER && stack.is(BOWS_ACCEPTING_POWER)
+      || enchantId == Enchantments.FLAME && stack.is(BOWS_ACCEPTING_FLAME)
+      || enchantId == Enchantments.QUICK_CHARGE && stack.is(BOWS_ACCEPTING_QUICK_CHARGE);
+  }
+
+  @Override
+  public boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
+    if (isExtraBowEnchantment(stack, enchantment)) {
       return true;
     }
+    return super.supportsEnchantment(stack, enchantment);
+  }
 
-    return super.canBeEnchantedWith(stack, enchantment, context);
+  @Override
+  public boolean isPrimaryItemFor(ItemStack stack, Holder<Enchantment> enchantment) {
+    if (isExtraBowEnchantment(stack, enchantment)) {
+      return true;
+    }
+    return super.isPrimaryItemFor(stack, enchantment);
   }
 
   public static int getLoadedProjectiles(ItemStack bow) {
