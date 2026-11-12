@@ -6,6 +6,12 @@ Unofficial port of **[Mine Cells](https://github.com/mim1q/MineCells)** by **Mim
 
 The port builds and the client starts to the main menu without errors. **Gameplay has not been tested in a world yet**: expect bugs, and please report them (see below). Dedicated server has not been tested either.
 
+## Download
+
+- [CurseForge](https://www.curseforge.com/minecraft/mc-mods/mine-cells-unofficial)
+- [Modrinth](https://modrinth.com/mod/mine-cells-unofficial)
+- [GitHub Releases](https://github.com/sanufsoiii/minecells-neoforge/releases)
+
 ## Requirements
 
 - Minecraft 1.21.1, NeoForge 21.1.200 or newer
