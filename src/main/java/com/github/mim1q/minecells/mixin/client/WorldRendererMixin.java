@@ -25,7 +25,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(LevelRenderer.class)
 public abstract class WorldRendererMixin implements ResourceManagerReloadListener, AutoCloseable {
-  @Shadow private @Nullable ClientLevel world;
+  @Shadow private @Nullable ClientLevel level;
 
   @Unique
   private final static WorldBorder renderedBorder = new WorldBorder();
@@ -45,7 +45,7 @@ public abstract class WorldRendererMixin implements ResourceManagerReloadListene
 
   @ModifyVariable(method = "renderWorldBorder", at = @At("STORE"))
   private WorldBorder minecells$modifyRenderWorldBorder(WorldBorder original) {
-    if (MineCellsDimension.isMineCellsDimension(world)) {
+    if (MineCellsDimension.isMineCellsDimension(level)) {
       var player = Minecraft.getInstance().player;
       if (player == null) return original;
       var pos = MathUtils.getClosestMultiplePosition(player.blockPosition(), 1024);
@@ -61,7 +61,7 @@ public abstract class WorldRendererMixin implements ResourceManagerReloadListene
     at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/RenderSystem;disableCull()V")
   )
   private void minecells$changeWorldBorderAlpha(Camera camera, CallbackInfo ci) {
-    if (MineCellsDimension.isMineCellsDimension(world)) {
+    if (MineCellsDimension.isMineCellsDimension(level)) {
       var player = Minecraft.getInstance().player;
       if (player == null) return;
       float alpha = Math.max(0.0F, (float)(8.0F - renderedBorder.getDistanceToBorder(player)) / 8.0F);

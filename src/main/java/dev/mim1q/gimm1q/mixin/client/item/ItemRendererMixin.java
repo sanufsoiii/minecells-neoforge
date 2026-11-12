@@ -24,9 +24,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(ItemRenderer.class)
 public abstract class ItemRendererMixin {
     @Shadow
-    public abstract ItemModelShaper getModels();
+    public abstract ItemModelShaper getItemModelShaper();
 
-    @Shadow public abstract void renderItem(ItemStack stack, ItemDisplayContext renderMode, boolean leftHanded, PoseStack matrices, MultiBufferSource vertexConsumers, int light, int overlay, BakedModel model);
+    @Shadow public abstract void render(ItemStack stack, ItemDisplayContext renderMode, boolean leftHanded, PoseStack matrices, MultiBufferSource vertexConsumers, int light, int overlay, BakedModel model);
 
     @Inject(
         method = "getModel(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;I)Lnet/minecraft/client/resources/model/BakedModel;",
@@ -36,7 +36,7 @@ public abstract class ItemRendererMixin {
     private void gimm1q$getModel(ItemStack stack, Level world, LivingEntity entity, int seed, CallbackInfoReturnable<BakedModel> cir) {
         var model = HandheldItemModelRegistryImpl.MODELS.get(stack.getItem());
         if (model != null) {
-            var bakedModel = getModels().getModelManager().getModel(model.getA());
+            var bakedModel = getItemModelShaper().getModelManager().getModel(model.getA());
             if (bakedModel == null) return;
             var override = bakedModel.getOverrides().resolve(bakedModel, stack, (ClientLevel) world, entity, seed);
             cir.setReturnValue(override);
@@ -48,7 +48,7 @@ public abstract class ItemRendererMixin {
         at = @At("HEAD"),
         cancellable = true
     )
-    private void gimm1q$renderItem(
+    private void gimm1q$render(
         LivingEntity entity,
         ItemStack item,
         ItemDisplayContext renderMode,
@@ -69,11 +69,11 @@ public abstract class ItemRendererMixin {
         ) {
             var model = HandheldItemModelRegistryImpl.MODELS.get(item.getItem());
             if (model != null) {
-                var bakedModel = getModels().getModelManager().getModel(model.getB());
+                var bakedModel = getItemModelShaper().getModelManager().getModel(model.getB());
                 if (bakedModel == null) return;
                 var override = bakedModel.getOverrides().resolve(bakedModel, item, (ClientLevel) world, entity, seed);
 
-                this.renderItem(item, renderMode, leftHanded, matrices, vertexConsumers, light, overlay, override);
+                this.render(item, renderMode, leftHanded, matrices, vertexConsumers, light, overlay, override);
                 ci.cancel();
             }
         }

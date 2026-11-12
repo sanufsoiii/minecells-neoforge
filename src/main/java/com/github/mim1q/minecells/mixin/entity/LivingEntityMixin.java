@@ -38,10 +38,10 @@ import net.minecraft.world.level.Level;
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin extends Entity implements LivingEntityAccessor {
   @Shadow
-  public abstract ItemStack getMainHandStack();
+  public abstract ItemStack getMainHandItem();
 
   @Shadow
-  public abstract boolean addStatusEffect(MobEffectInstance effect);
+  public abstract boolean addEffect(MobEffectInstance effect);
 
   @Shadow
   public abstract boolean hurt(DamageSource source, float amount);
@@ -50,10 +50,10 @@ public abstract class LivingEntityMixin extends Entity implements LivingEntityAc
   public abstract void kill();
 
   @Shadow
-  public abstract Map<MobEffect, MobEffectInstance> getActiveStatusEffects();
+  public abstract Map<MobEffect, MobEffectInstance> getActiveEffectsMap();
 
   @Shadow
-  public abstract ItemStack getOffHandStack();
+  public abstract ItemStack getOffhandItem();
 
   @Shadow
   public abstract LivingEntity getLastAttacker();
@@ -66,10 +66,10 @@ public abstract class LivingEntityMixin extends Entity implements LivingEntityAc
 
   @Shadow
   @Nullable
-  public abstract MobEffectInstance getStatusEffect(Holder<MobEffect> effect);
+  public abstract MobEffectInstance getEffect(Holder<MobEffect> effect);
 
   @Shadow
-  public abstract boolean removeStatusEffect(Holder<MobEffect> effect);
+  public abstract boolean removeEffect(Holder<MobEffect> effect);
 
   @Unique
   @SuppressWarnings("WrongEntityDataParameterClass")
@@ -88,10 +88,10 @@ public abstract class LivingEntityMixin extends Entity implements LivingEntityAc
   public void tick(CallbackInfo ci) {
     if (!level().isClientSide()) {
       if (
-        this.getMainHandStack().is(MineCellsItems.CURSED_SWORD)
-          || this.getOffHandStack().is(MineCellsItems.CURSED_SWORD)
+        this.getMainHandItem().is(MineCellsItems.CURSED_SWORD)
+          || this.getOffhandItem().is(MineCellsItems.CURSED_SWORD)
       ) {
-        this.addStatusEffect(new MobEffectInstance(MineCellsStatusEffects.CURSED, 30, 0, false, false, true));
+        this.addEffect(new MobEffectInstance(MineCellsStatusEffects.CURSED, 30, 0, false, false, true));
       }
     }
   }
@@ -99,7 +99,7 @@ public abstract class LivingEntityMixin extends Entity implements LivingEntityAc
   @Inject(method = "hurt", at = @At("HEAD"), cancellable = true)
   private void minecells$injectDamage(DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
     if (!source.is(DamageTypeTags.IS_FREEZING)) {
-      this.removeStatusEffect(MineCellsStatusEffects.FROZEN);
+      this.removeEffect(MineCellsStatusEffects.FROZEN);
     }
 
     if (getMineCellsFlag(MineCellsEffectFlags.CURSED) && !source.is(MineCellsDamageSource.CURSED.key)) {
@@ -110,7 +110,7 @@ public abstract class LivingEntityMixin extends Entity implements LivingEntityAc
 
   @Override
   public void clearCurableStatusEffects() {
-    Iterator<MobEffectInstance> iterator = this.getActiveStatusEffects().values().iterator();
+    Iterator<MobEffectInstance> iterator = this.getActiveEffectsMap().values().iterator();
     while (iterator.hasNext()) {
       MobEffectInstance statusEffectInstance = iterator.next();
       if (statusEffectInstance.getEffect() instanceof MineCellsStatusEffect effect && effect.isIncurable()) {
@@ -123,7 +123,7 @@ public abstract class LivingEntityMixin extends Entity implements LivingEntityAc
 
   @Override
   public boolean hasIncurableStatusEffects() {
-    for (MobEffectInstance statusEffectInstance : this.getActiveStatusEffects().values()) {
+    for (MobEffectInstance statusEffectInstance : this.getActiveEffectsMap().values()) {
       if (statusEffectInstance.getEffect() instanceof MineCellsStatusEffect effect && effect.isIncurable()) {
         return true;
       }

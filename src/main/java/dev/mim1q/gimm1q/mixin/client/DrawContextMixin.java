@@ -23,7 +23,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class DrawContextMixin {
     @Shadow @Final private PoseStack pose;
     @Shadow
-    abstract void drawTexturedQuad(ResourceLocation texture, int x1, int x2, int y1, int y2, int z, float u1, float u2, float v1, float v2, float red, float green, float blue, float alpha);
+    abstract void innerBlit(ResourceLocation texture, int x1, int x2, int y1, int y2, int z, float u1, float u2, float v1, float v2, float red, float green, float blue, float alpha);
 
     @Inject(
         method = "renderItem(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/item/ItemStack;IIII)V",
@@ -41,7 +41,7 @@ public abstract class DrawContextMixin {
     ) {
         if (entity instanceof Player player) {
             GuiHighlightDrawerImpl.setContext(
-                new GuiHighlightDrawerContext(this::drawTexturedQuad, this.pose, x, y)
+                new GuiHighlightDrawerContext(this::innerBlit, this.pose, x, y)
             );
 
             GuiHighlightDrawerCallback.EVENT.invoker().drawHighlights(

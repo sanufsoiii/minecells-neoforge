@@ -45,19 +45,19 @@ public abstract class EntityFallResetMixin implements FallResetEntity {
   public abstract double getY();
 
   @Shadow
-  public abstract Level getWorld();
+  public abstract Level level();
 
   @Shadow
-  public abstract BlockPos getBlockPos();
+  public abstract BlockPos blockPosition();
 
   @Shadow
   public float fallDistance;
 
   @Shadow
-  public abstract boolean damage(DamageSource source, float amount);
+  public abstract boolean hurt(DamageSource source, float amount);
 
   @Shadow
-  public abstract void setVelocity(Vec3 velocity);
+  public abstract void setDeltaMovement(Vec3 velocity);
 
   @Shadow
   public abstract EntityType<?> getType();
@@ -66,7 +66,7 @@ public abstract class EntityFallResetMixin implements FallResetEntity {
   public abstract double getX();
 
   @Shadow
-  public abstract float getYaw(float tickDelta);
+  public abstract float getViewYRot(float tickDelta);
 
   @Shadow
   public abstract double getZ();
@@ -78,19 +78,19 @@ public abstract class EntityFallResetMixin implements FallResetEntity {
   public abstract void discard();
 
   @Shadow
-  public abstract boolean isPlayer();
+  public abstract boolean isAlwaysTicking();
 
   @Shadow
   public abstract Component getName();
 
   @Shadow
-  public abstract void dismountVehicle();
+  public abstract void removeVehicle();
 
   @Shadow
-  public abstract Vec3 getPos();
+  public abstract Vec3 position();
 
   @Shadow
-  public abstract void requestTeleportAndDismount(double destX, double destY, double destZ);
+  public abstract void dismountTo(double destX, double destY, double destZ);
 
   @Unique
   private Double fallResetY = 0.0;
@@ -103,7 +103,7 @@ public abstract class EntityFallResetMixin implements FallResetEntity {
   )
   private void minecells$injectInit(EntityType<?> type, Level world, CallbackInfo ci) {
     this.fallResetY = MineCellsDimension.getFallResetHeight(world);
-    this.dimensionTpPos = getBlockPos();
+    this.dimensionTpPos = blockPosition();
   }
 
   @Inject(
@@ -111,7 +111,7 @@ public abstract class EntityFallResetMixin implements FallResetEntity {
     at = @At("HEAD")
   )
   private void minecells$injectMoveToWorld(Level world, CallbackInfo ci) {
-    if (world instanceof ServerLevel serverWorld && world != getWorld()) {
+    if (world instanceof ServerLevel serverWorld && world != level()) {
       minecells$initDimensionChange((Entity) (Object) this, serverWorld);
     }
   }
@@ -129,7 +129,7 @@ public abstract class EntityFallResetMixin implements FallResetEntity {
   )
   private void minecells$injectTick(CallbackInfo ci) {
     //noinspection ConstantValue
-    if (getWorld().isClientSide
+    if (level().isClientSide
       || MineCells.COMMON_CONFIG.disableFallProtection()
       || this.tickCount < 10
       || this.tickCount % 2 == 0
@@ -150,46 +150,46 @@ public abstract class EntityFallResetMixin implements FallResetEntity {
           this.discard();
           return;
         }
-        var nearestPlayer = getWorld().getNearestPlayer(getX(), getY(), getZ(), 180.0, false);
+        var nearestPlayer = level().getNearestPlayer(getX(), getY(), getZ(), 180.0, false);
         if (nearestPlayer == null) {
           return;
         }
-        this.requestTeleportAndDismount(nearestPlayer.getX(), nearestPlayer.getY(), nearestPlayer.getZ());
-        this.setVelocity(Vec3.ZERO);
+        this.dismountTo(nearestPlayer.getX(), nearestPlayer.getY(), nearestPlayer.getZ());
+        this.setDeltaMovement(Vec3.ZERO);
         fallDistance = 0.0f;
         return;
       }
       //noinspection DataFlowIssue
       if ((Entity) (Object) this instanceof Monster) {
-        damage(getWorld().damageSources().fall(), 100.0F);
+        hurt(level().damageSources().fall(), 100.0F);
         return;
       }
 
       var tpPos = minecells$getResetToPos();
-      this.dismountVehicle();
+      this.removeVehicle();
 
-      if (this.isPlayer()) {
+      if (this.isAlwaysTicking()) {
         MineCells.LOGGER.info("Fall protection mechanic triggered for Player {} at {} from {} in dimension {}",
           this.getName().getString(),
           tpPos.toShortString(),
-          getBlockPos().toShortString(),
-          getWorld().dimension().location()
+          blockPosition().toShortString(),
+          level().dimension().location()
         );
 
         minecells$grantAdvancementCriterion();
       }
 
-      this.requestTeleportAndDismount(tpPos.getX() + 0.5, tpPos.getY() + 0.5, tpPos.getZ() + 0.5);
-      this.setVelocity(Vec3.ZERO);
+      this.dismountTo(tpPos.getX() + 0.5, tpPos.getY() + 0.5, tpPos.getZ() + 0.5);
+      this.setDeltaMovement(Vec3.ZERO);
       fallDistance = 0.0f;
-      damage(getWorld().damageSources().fall(), 5.0F);
+      hurt(level().damageSources().fall(), 5.0F);
     }
   }
 
   @SuppressWarnings("DataFlowIssue")
   @Unique
   private void minecells$grantAdvancementCriterion() {
-    var server = getWorld().getServer();
+    var server = level().getServer();
     if (server == null) return;
 
     var advancement = server.getAdvancements().get(MineCells.createId("unlock/fall_from_the_ramparts"));
@@ -201,9 +201,9 @@ public abstract class EntityFallResetMixin implements FallResetEntity {
 
   @Unique
   private BlockPos minecells$getResetToPos() {
-    var serverWorld = (ServerLevel) getWorld();
-    var dimension = MineCellsDimension.of(getWorld());
-    var pos = MathUtils.getClosestMultiplePosition(getBlockPos(), 1024);
+    var serverWorld = (ServerLevel) level();
+    var dimension = MineCellsDimension.of(level());
+    var pos = MathUtils.getClosestMultiplePosition(blockPosition(), 1024);
     var specialPoints = GridBasedStructureUtils.getSpecialPoints(serverWorld, pos, dimension.baseGenerator);
 
     var point = specialPoints.stream()
@@ -212,17 +212,17 @@ public abstract class EntityFallResetMixin implements FallResetEntity {
         BlockPos result = new BlockPos(it.offset().offset(pos));
         result = new BlockPos(
           result.getX(),
-          getWorld().getHeight(Heightmap.Types.MOTION_BLOCKING, result.getX(), result.getZ()),
+          level().getHeight(Heightmap.Types.MOTION_BLOCKING, result.getX(), result.getZ()),
           result.getZ());
         return result;
       })
       .filter(it -> it.getZ() < getZ()
-        && getWorld().getBlockState(it.below()).isFaceSturdy(getWorld(), it.below(), Direction.UP)
+        && level().getBlockState(it.below()).isFaceSturdy(level(), it.below(), Direction.UP)
       )
-      .min(Comparator.comparingDouble(it -> it.distToCenterSqr(getPos())));
+      .min(Comparator.comparingDouble(it -> it.distToCenterSqr(position())));
 
     return point.orElse(BlockPos.containing(
-      dimension.getNonOverworldTeleportPosition(getBlockPos(), serverWorld, SpecialPointIds.ENTRANCE).getA())
+      dimension.getNonOverworldTeleportPosition(blockPosition(), serverWorld, SpecialPointIds.ENTRANCE).getA())
     );
   }
 }

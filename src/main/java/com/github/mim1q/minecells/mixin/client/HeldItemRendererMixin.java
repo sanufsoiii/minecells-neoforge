@@ -12,10 +12,12 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class HeldItemRendererMixin {
   @ModifyExpressionValue(
     method = "renderArmWithItem(Lnet/minecraft/client/player/AbstractClientPlayer;FFLnet/minecraft/world/InteractionHand;FLnet/minecraft/world/item/ItemStack;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",
+    // Fabric/vanilla: stack.isOf(Items.CROSSBOW) (2nd ItemStack#is call). NeoForge patches that check into
+    // `stack.getItem() instanceof CrossbowItem`, so the same expression is modified here.
     at = @At(
-      value = "INVOKE",
-      target = "Lnet/minecraft/world/item/ItemStack;is(Lnet/minecraft/world/item/Item;)Z",
-      ordinal = 1
+      value = "CONSTANT",
+      args = "classValue=net/minecraft/world/item/CrossbowItem",
+      ordinal = 0
     )
   )
   private boolean minecells$modifyIsCrossbowInRenderFirstPersonItem(boolean original, @Local(argsOnly = true) ItemStack stack) {

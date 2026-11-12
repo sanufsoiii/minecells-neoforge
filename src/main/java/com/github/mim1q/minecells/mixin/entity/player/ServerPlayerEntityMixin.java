@@ -35,16 +35,16 @@ public abstract class ServerPlayerEntityMixin extends Player {
   public abstract boolean isInvulnerableTo(DamageSource damageSource);
 
   @Shadow
-  public abstract ServerLevel getServerWorld();
+  public abstract ServerLevel serverLevel();
 
   @Shadow
-  public abstract ResourceKey<Level> getSpawnPointDimension();
+  public abstract ResourceKey<Level> getRespawnDimension();
 
   @Shadow
-  public abstract @Nullable BlockPos getSpawnPointPosition();
+  public abstract @Nullable BlockPos getRespawnPosition();
 
   @Shadow
-  public abstract float getSpawnAngle();
+  public abstract float getRespawnAngle();
 
   @Shadow
   public abstract boolean isCreative();
@@ -78,12 +78,12 @@ public abstract class ServerPlayerEntityMixin extends Player {
       if (server == null) {
         return;
       }
-      BlockPos spawnPos = this.getSpawnPointPosition();
+      BlockPos spawnPos = this.getRespawnPosition();
       if (spawnPos == null) {
         spawnPos = this.level().getSharedSpawnPos();
       }
-      ServerLevel targetWorld = server.getLevel(this.getSpawnPointDimension());
-      TeleportUtils.teleportToDimension(this, targetWorld, Vec3.atCenterOf(spawnPos), getSpawnAngle());
+      ServerLevel targetWorld = server.getLevel(this.getRespawnDimension());
+      TeleportUtils.teleportToDimension(this, targetWorld, Vec3.atCenterOf(spawnPos), getRespawnAngle());
       MineCells.LOGGER.info("Teleporting " + this.getName().getString() + " to their spawnpoint");
       this.sendSystemMessage(
         Component.literal("[Mine Cells] ").withStyle(ChatFormatting.RED).append(
@@ -104,7 +104,7 @@ public abstract class ServerPlayerEntityMixin extends Player {
 
   @Inject(method = "initInventoryMenu", at = @At("HEAD"))
   void minecells$injectOnSpawn(CallbackInfo ci) {
-    // MineCellsData.syncCurrentPlayerData((ServerPlayerEntity) (Object) this, this.getServerWorld());
+    // MineCellsData.syncCurrentPlayerData((ServerPlayerEntity) (Object) this, this.serverLevel());
   }
 
   @Inject(
