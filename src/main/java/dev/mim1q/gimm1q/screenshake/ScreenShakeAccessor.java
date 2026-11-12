@@ -1,6 +1,5 @@
 package dev.mim1q.gimm1q.screenshake;
 
-import net.minecraft.util.profiling.jfr.Environment;
 
 
 /**

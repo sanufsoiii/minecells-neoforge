@@ -1,6 +1,5 @@
 package dev.mim1q.gimm1q.client.highlight.gui;
 
-import net.minecraft.util.profiling.jfr.Environment;
 
 import dev.mim1q.gimm1q.Gimm1q;
 import net.minecraft.resources.ResourceLocation;

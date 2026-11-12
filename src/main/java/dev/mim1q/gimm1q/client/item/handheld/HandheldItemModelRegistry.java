@@ -1,6 +1,5 @@
 package dev.mim1q.gimm1q.client.item.handheld;
 
-import net.minecraft.util.profiling.jfr.Environment;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
