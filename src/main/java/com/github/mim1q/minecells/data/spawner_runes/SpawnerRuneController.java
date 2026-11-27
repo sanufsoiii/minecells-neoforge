@@ -55,6 +55,14 @@ public class SpawnerRuneController {
       sendUpdatePacket(world, pos);
     }
     if (world.isClientSide) {
+      // The client only has a dummy copy of the data (cooldown + player distance); the rune must not
+      // glow in every loaded chunk, only when the local player is actually within its activation range.
+      var activationDistance = data == null || data.playerDistance() <= 0 ? 24.0 : data.playerDistance();
+      var nearestPlayer = world.getNearestPlayer(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, activationDistance, false);
+      if (nearestPlayer == null) {
+        isVisible = false;
+        return;
+      }
       var visible = canClientPlayerActivate(world, pos);
       var particleAmount = 2;
       var particleSpeed = 0.1f;
@@ -142,7 +150,8 @@ public class SpawnerRuneController {
   private static Entity spawnEntity(ServerLevel world, EntitySpawnData entityData, BlockPos pos, BlockPos runePos, Consumer<Entity> entityConsumer) {
     Entity spawnedEntity = entityData.entityType().create(world);
     if (spawnedEntity == null) return null;
-    spawnedEntity.setPosRaw(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5);
+    // setPos (not setPosRaw) also updates the bounding box, which is sent in SpawnRuneParticlesS2CPacket.
+    spawnedEntity.setPos(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5);
     if (spawnedEntity instanceof LivingEntity livingEntity) {
       for (ServerPlayer player : PlayerLookupUtil.tracking(world, runePos)) {
         ServerPacketHandler.CHANNEL.serverHandle(player).send(new SpawnRuneParticlesS2CPacket(livingEntity.getBoundingBox().inflate(0.5D)));
@@ -197,10 +206,14 @@ public class SpawnerRuneController {
   }
 
   public void setDummyData(float cooldown) {
+    // Keep the ranges loaded from the block entity NBT: the client uses playerDistance to decide
+    // whether this rune should glow and emit particles at all.
+    var spawnDistance = this.data == null ? 0 : this.data.spawnDistance();
+    var playerDistance = this.data == null ? 24.0F : this.data.playerDistance();
     this.data = new SpawnerRuneData(
       cooldown,
-      0,
-      0,
+      spawnDistance,
+      playerDistance,
       List.of()
     );
   }
