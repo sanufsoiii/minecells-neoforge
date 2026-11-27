@@ -9,36 +9,44 @@ import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.RegistryFileCodec;
 import net.minecraft.util.ExtraCodecs;
-import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
 import net.minecraft.world.level.levelgen.LegacyRandomSource;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
 import net.minecraft.world.level.levelgen.structure.StructureSet;
+import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadType;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType;
 import java.util.List;
 import java.util.Optional;
 
-public class BetterRandomSpreadPlacement extends StructurePlacement {
+/**
+ * Random-spread placement with Mine Cells' extra options.
+ *
+ * <p>It intentionally extends {@link RandomSpreadStructurePlacement} instead of {@link StructurePlacement}:
+ * vanilla {@code /locate} and third-party structure-control mods (Structurify, C2ME, structure layout
+ * optimizer, Sparse Structures, ...) only process instances of the vanilla random-spread type. When this
+ * class extended {@code StructurePlacement} directly, those systems silently ignored Mine Cells structure
+ * sets, which made the next-area portal and the elevators impossible to locate or even stopped the
+ * structures from generating. Extending the vanilla type keeps the custom salt/spacing/frequency logic
+ * while making the placement visible to them.
+ */
+public class BetterRandomSpreadPlacement extends RandomSpreadStructurePlacement {
   public static final MapCodec<BetterRandomSpreadPlacement> CODEC = RecordCodecBuilder.mapCodec(
     instance -> instance.group(
-      Vec3i.offsetCodec(16).optionalFieldOf("locate_offset", Vec3i.ZERO).forGetter(BetterRandomSpreadPlacement::locateOffset),
-      Codec.floatRange(0.0F, 1.0F).optionalFieldOf("frequency", 1.0F).forGetter(BetterRandomSpreadPlacement::frequency),
-      ExtraCodecs.NON_NEGATIVE_INT.fieldOf("salt").forGetter(BetterRandomSpreadPlacement::salt),
+      Vec3i.offsetCodec(16).optionalFieldOf("locate_offset", Vec3i.ZERO).forGetter(it -> it.locateOffset()),
+      Codec.floatRange(0.0F, 1.0F).optionalFieldOf("frequency", 1.0F).forGetter(it -> it.actualFrequency),
+      ExtraCodecs.NON_NEGATIVE_INT.fieldOf("salt").forGetter(it -> it.salt()),
       BetterExclusionZone.CODEC.listOf().optionalFieldOf("exclusion_zones", List.of()).forGetter(BetterRandomSpreadPlacement::getExclusionZones),
       // Using the minecells prefix as a workaround for Sparse Structures...
-      ExtraCodecs.NON_NEGATIVE_INT.fieldOf("minecells_spacing").forGetter(it -> it.spacing),
-      ExtraCodecs.NON_NEGATIVE_INT.fieldOf("minecells_separation").forGetter(it -> it.separation),
-      RandomSpreadType.CODEC.optionalFieldOf("spread_type", RandomSpreadType.LINEAR).forGetter(it -> it.spreadType)
+      ExtraCodecs.NON_NEGATIVE_INT.fieldOf("minecells_spacing").forGetter(BetterRandomSpreadPlacement::spacing),
+      ExtraCodecs.NON_NEGATIVE_INT.fieldOf("minecells_separation").forGetter(BetterRandomSpreadPlacement::separation),
+      RandomSpreadType.CODEC.optionalFieldOf("spread_type", RandomSpreadType.LINEAR).forGetter(BetterRandomSpreadPlacement::spreadType)
     ).apply(instance, BetterRandomSpreadPlacement::new)
   );
 
   private final List<BetterExclusionZone> exclusionZones;
   private final float actualFrequency;
-  private final int spacing;
-  private final int separation;
-  private final RandomSpreadType spreadType;
 
   private BetterRandomSpreadPlacement(
     Vec3i locateOffset,
@@ -49,12 +57,18 @@ public class BetterRandomSpreadPlacement extends StructurePlacement {
     int separation,
     RandomSpreadType spreadType
   ) {
-    super(locateOffset, FrequencyReductionMethod.DEFAULT, 1F, salt, Optional.empty());
+    super(
+      locateOffset,
+      FrequencyReductionMethod.DEFAULT,
+      1.0F,
+      salt,
+      Optional.empty(),
+      spacing,
+      separation,
+      spreadType
+    );
     this.exclusionZones = exclusionZones;
     this.actualFrequency = frequency;
-    this.spacing = spacing;
-    this.separation = separation;
-    this.spreadType = spreadType;
   }
 
   private List<BetterExclusionZone> getExclusionZones() {
@@ -70,27 +84,6 @@ public class BetterRandomSpreadPlacement extends StructurePlacement {
       && chunkRandom.nextFloat() <= actualFrequency
       && exclusionZones.stream().noneMatch(zone -> zone.shouldExclude(calculator, chunkX, chunkZ));
   }
-
-  // copied over from the vanilla RandomSpreadStructurePlacement to prevent mods that tweak the vanilla behavior
-  // from breaking this custom structure placement
-  // region Copied
-  public ChunkPos getStartChunk(long seed, int chunkX, int chunkZ) {
-    int i = Math.floorDiv(chunkX, this.spacing);
-    int j = Math.floorDiv(chunkZ, this.spacing);
-    WorldgenRandom chunkRandom = new WorldgenRandom(new LegacyRandomSource(0L));
-    chunkRandom.setLargeFeatureWithSalt(seed, i, j, this.salt());
-    int k = this.spacing - this.separation;
-    int l = this.spreadType.evaluate(chunkRandom, k);
-    int m = this.spreadType.evaluate(chunkRandom, k);
-    return new ChunkPos(i * this.spacing + l, j * this.spacing + m);
-  }
-
-  @Override
-  protected boolean isPlacementChunk(ChunkGeneratorStructureState calculator, int chunkX, int chunkZ) {
-    ChunkPos chunkPos = this.getStartChunk(calculator.getLevelSeed(), chunkX, chunkZ);
-    return chunkPos.x == chunkX && chunkPos.z == chunkZ;
-  }
-  // endregion
 
   @Override
   public StructurePlacementType<?> type() {
