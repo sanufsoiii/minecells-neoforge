@@ -7,7 +7,9 @@ issueTrackerURL="https://github.com/sanufsoiii/minecells-neoforge/issues"
 modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
+displayURL="https://github.com/sanufsoiii/minecells-neoforge"
 authors="${mod_authors}"
+credits="Original mod by Mim1q"
 description='''${mod_description}'''
 
 [[mixins]]

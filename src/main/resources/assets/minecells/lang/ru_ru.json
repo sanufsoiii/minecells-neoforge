@@ -1,0 +1,13 @@
+{
+  "minecells.port.assets.pack_name": "Mine Cells: оригинальные ассеты",
+  "minecells.port.assets.pack_description": "Текстуры, модели, звуки и тексты из %s",
+  "minecells.port.assets.title": "Mine Cells — неофициальный порт для NeoForge",
+  "minecells.port.assets.text": "Оригинальные текстуры, модели, звуки и тексты Mine Cells защищены авторским правом (All Rights Reserved), поэтому их нет в порте.\n\nСкачайте оригинальный Mine Cells для Fabric 1.21.1 и положите jar в папку «resourcepacks» — порт подключит из него только клиентские ассеты. Ставить его в «mods» не нужно.",
+  "minecells.port.assets.button.curseforge": "Скачать оригинал (CurseForge)",
+  "minecells.port.assets.button.modrinth": "Скачать оригинал (Modrinth)",
+  "minecells.port.assets.button.open_folder": "Открыть папку resourcepacks",
+  "minecells.port.assets.button.check_again": "Проверить снова",
+  "minecells.port.assets.button.continue": "Продолжить без ассетов",
+  "minecells.port.assets.dont_show_again": "Больше не показывать",
+  "minecells.port.assets.not_found": "Файл не найден в resourcepacks"
+}
