@@ -1,1 +1,26 @@
-{"neoforge:conditions":[{"type":"neoforge:mod_loaded","modid":"create"}],"type":"create:crushing","ingredients":[{"item":"minecells:skeleton"}],"processingTime":50,"results":[{"item":"bone","count":5},{"item":"bone_meal","count":6,"chance":0.25}]}
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "minecells:skeleton"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:bone",
+      "count": 5
+    },
+    {
+      "id": "minecraft:bone_meal",
+      "count": 6,
+      "chance": 0.25
+    }
+  ],
+  "processing_time": 50
+}
